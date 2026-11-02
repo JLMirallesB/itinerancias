@@ -1,0 +1,38 @@
+# --- Asistentes de IA (Claude y similares): instrucciones y configuración locales
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
+.aider*
+
+# --- Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Excel: temporales, copias y pruebas locales
+~$*
+*.tmp
+*copia-seguridad*
+prueba-*.xlsx
+*.applescript
+
+# --- Python y Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# --- Secretos y datos reales: nunca
+.env
+.env.*
+datos-reales/
+*.log

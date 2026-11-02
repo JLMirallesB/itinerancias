@@ -1,0 +1,4411 @@
+{
+ "_nota": "Generado por pruebas/referencia.py. Horas en h:mm; B en horas enteras.",
+ "tabla_por_lectivas": [
+  {
+   "lectivas": 20,
+   "resta": 2,
+   "B": "3:00",
+   "C": "5:00",
+   "D": "7:30",
+   "total_AB": "23:00",
+   "total": "35:30",
+   "B_bloques": 3,
+   "C_ajustado": "5:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "lectivas": 19,
+   "resta": 2,
+   "B": "5:00",
+   "C": "5:00",
+   "D": "7:30",
+   "total_AB": "24:00",
+   "total": "36:30",
+   "B_bloques": 5,
+   "C_ajustado": "5:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "lectivas": 18,
+   "resta": 2,
+   "B": "7:00",
+   "C": "5:00",
+   "D": "7:30",
+   "total_AB": "25:00",
+   "total": "37:30",
+   "B_bloques": 7,
+   "C_ajustado": "5:00",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  },
+  {
+   "lectivas": 17,
+   "resta": 2,
+   "B": "6:37",
+   "C": "4:43",
+   "D": "7:05",
+   "total_AB": "23:37",
+   "total": "35:25",
+   "B_bloques": 7,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  },
+  {
+   "lectivas": 16,
+   "resta": 2,
+   "B": "6:13",
+   "C": "4:27",
+   "D": "6:40",
+   "total_AB": "22:13",
+   "total": "33:20",
+   "B_bloques": 6,
+   "C_ajustado": "4:40",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "lectivas": 15,
+   "resta": 2,
+   "B": "5:50",
+   "C": "4:10",
+   "D": "6:15",
+   "total_AB": "20:50",
+   "total": "31:15",
+   "B_bloques": 6,
+   "C_ajustado": "4:00",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "lectivas": 14,
+   "resta": 2,
+   "B": "5:27",
+   "C": "3:53",
+   "D": "5:50",
+   "total_AB": "19:27",
+   "total": "29:10",
+   "B_bloques": 5,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "lectivas": 13,
+   "resta": 2,
+   "B": "5:03",
+   "C": "3:37",
+   "D": "5:25",
+   "total_AB": "18:03",
+   "total": "27:05",
+   "B_bloques": 5,
+   "C_ajustado": "3:40",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "lectivas": 12,
+   "resta": 2,
+   "B": "4:40",
+   "C": "3:20",
+   "D": "5:00",
+   "total_AB": "16:40",
+   "total": "25:00",
+   "B_bloques": 5,
+   "C_ajustado": "3:00",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "lectivas": 11,
+   "resta": 2,
+   "B": "4:17",
+   "C": "3:03",
+   "D": "4:35",
+   "total_AB": "15:17",
+   "total": "22:55",
+   "B_bloques": 4,
+   "C_ajustado": "3:20",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 10,
+   "resta": 2,
+   "B": "3:53",
+   "C": "2:47",
+   "D": "4:10",
+   "total_AB": "13:53",
+   "total": "20:50",
+   "B_bloques": 4,
+   "C_ajustado": "2:40",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 9,
+   "resta": 2,
+   "B": "3:30",
+   "C": "2:30",
+   "D": "3:45",
+   "total_AB": "12:30",
+   "total": "18:45",
+   "B_bloques": 4,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 8,
+   "resta": 2,
+   "B": "3:07",
+   "C": "2:13",
+   "D": "3:20",
+   "total_AB": "11:07",
+   "total": "16:40",
+   "B_bloques": 3,
+   "C_ajustado": "2:20",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 7,
+   "resta": 2,
+   "B": "2:43",
+   "C": "1:57",
+   "D": "2:55",
+   "total_AB": "9:43",
+   "total": "14:35",
+   "B_bloques": 3,
+   "C_ajustado": "1:40",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 6,
+   "resta": 2,
+   "B": "2:20",
+   "C": "1:40",
+   "D": "2:30",
+   "total_AB": "8:20",
+   "total": "12:30",
+   "B_bloques": 2,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 5,
+   "resta": 2,
+   "B": "1:57",
+   "C": "1:23",
+   "D": "2:05",
+   "total_AB": "6:57",
+   "total": "10:25",
+   "B_bloques": 2,
+   "C_ajustado": "1:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 4,
+   "resta": 2,
+   "B": "1:33",
+   "C": "1:07",
+   "D": "1:40",
+   "total_AB": "5:33",
+   "total": "8:20",
+   "B_bloques": 2,
+   "C_ajustado": "0:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 3,
+   "resta": 2,
+   "B": "1:10",
+   "C": "0:50",
+   "D": "1:15",
+   "total_AB": "4:10",
+   "total": "6:15",
+   "B_bloques": 1,
+   "C_ajustado": "1:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "lectivas": 2,
+   "resta": 2,
+   "B": "0:47",
+   "C": "0:33",
+   "D": "0:50",
+   "total_AB": "2:47",
+   "total": "4:10",
+   "B_bloques": 1,
+   "C_ajustado": "0:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  }
+ ],
+ "tabla_19_20_otras_restas": [
+  {
+   "lectivas": 20,
+   "resta": 0,
+   "B": "7:00",
+   "C": "5:00",
+   "D": "7:30",
+   "total_AB": "27:00",
+   "total": "39:30",
+   "B_bloques": 7,
+   "C_ajustado": "5:00",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  },
+  {
+   "lectivas": 19,
+   "resta": 0,
+   "B": "7:00",
+   "C": "5:00",
+   "D": "7:30",
+   "total_AB": "26:00",
+   "total": "38:30",
+   "B_bloques": 7,
+   "C_ajustado": "5:00",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  },
+  {
+   "lectivas": 20,
+   "resta": 1,
+   "B": "5:00",
+   "C": "5:00",
+   "D": "7:30",
+   "total_AB": "25:00",
+   "total": "37:30",
+   "B_bloques": 5,
+   "C_ajustado": "5:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "lectivas": 19,
+   "resta": 1,
+   "B": "6:00",
+   "C": "5:00",
+   "D": "7:30",
+   "total_AB": "25:00",
+   "total": "37:30",
+   "B_bloques": 6,
+   "C_ajustado": "5:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  }
+ ],
+ "tabla_lectivas_de_mas": [
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 4,
+   "resta": 2,
+   "B": "0:00",
+   "C": "1:07",
+   "D": "1:40",
+   "total_AB": "5:00",
+   "total": "7:47",
+   "B_bloques": 0,
+   "C_ajustado": "0:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 0,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 4,
+   "resta": 1,
+   "B": "0:33",
+   "C": "1:07",
+   "D": "1:40",
+   "total_AB": "5:33",
+   "total": "8:20",
+   "B_bloques": 1,
+   "C_ajustado": "0:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 4,
+   "resta": 0,
+   "B": "1:33",
+   "C": "1:07",
+   "D": "1:40",
+   "total_AB": "6:33",
+   "total": "9:20",
+   "B_bloques": 2,
+   "C_ajustado": "0:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 2,
+   "lectivas": 4,
+   "resta": 2,
+   "B": "0:00",
+   "C": "1:07",
+   "D": "1:40",
+   "total_AB": "6:00",
+   "total": "8:47",
+   "B_bloques": 0,
+   "C_ajustado": "0:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 0,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 4,
+   "resta": 1,
+   "B": "0:00",
+   "C": "1:07",
+   "D": "1:40",
+   "total_AB": "6:00",
+   "total": "8:47",
+   "B_bloques": 0,
+   "C_ajustado": "0:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 0,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 4,
+   "resta": 0,
+   "B": "1:33",
+   "C": "1:07",
+   "D": "1:40",
+   "total_AB": "7:33",
+   "total": "10:20",
+   "B_bloques": 2,
+   "C_ajustado": "0:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 6,
+   "resta": 2,
+   "B": "0:20",
+   "C": "1:40",
+   "D": "2:30",
+   "total_AB": "7:20",
+   "total": "11:30",
+   "B_bloques": 0,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 0,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 6,
+   "resta": 1,
+   "B": "1:20",
+   "C": "1:40",
+   "D": "2:30",
+   "total_AB": "8:20",
+   "total": "12:30",
+   "B_bloques": 1,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 6,
+   "resta": 0,
+   "B": "2:20",
+   "C": "1:40",
+   "D": "2:30",
+   "total_AB": "9:20",
+   "total": "13:30",
+   "B_bloques": 2,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 2,
+   "lectivas": 6,
+   "resta": 2,
+   "B": "0:00",
+   "C": "1:40",
+   "D": "2:30",
+   "total_AB": "8:00",
+   "total": "12:10",
+   "B_bloques": 0,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 0,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 6,
+   "resta": 1,
+   "B": "0:20",
+   "C": "1:40",
+   "D": "2:30",
+   "total_AB": "8:20",
+   "total": "12:30",
+   "B_bloques": 0,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 0,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 6,
+   "resta": 0,
+   "B": "2:20",
+   "C": "1:40",
+   "D": "2:30",
+   "total_AB": "10:20",
+   "total": "14:30",
+   "B_bloques": 2,
+   "C_ajustado": "2:00",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 10,
+   "resta": 2,
+   "B": "1:53",
+   "C": "2:47",
+   "D": "4:10",
+   "total_AB": "12:53",
+   "total": "19:50",
+   "B_bloques": 2,
+   "C_ajustado": "2:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 10,
+   "resta": 1,
+   "B": "2:53",
+   "C": "2:47",
+   "D": "4:10",
+   "total_AB": "13:53",
+   "total": "20:50",
+   "B_bloques": 3,
+   "C_ajustado": "2:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 10,
+   "resta": 0,
+   "B": "3:53",
+   "C": "2:47",
+   "D": "4:10",
+   "total_AB": "14:53",
+   "total": "21:50",
+   "B_bloques": 4,
+   "C_ajustado": "2:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 10,
+   "resta": 2,
+   "B": "0:00",
+   "C": "2:47",
+   "D": "4:10",
+   "total_AB": "12:00",
+   "total": "18:57",
+   "B_bloques": 0,
+   "C_ajustado": "2:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 0,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 10,
+   "resta": 1,
+   "B": "1:53",
+   "C": "2:47",
+   "D": "4:10",
+   "total_AB": "13:53",
+   "total": "20:50",
+   "B_bloques": 2,
+   "C_ajustado": "2:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 10,
+   "resta": 0,
+   "B": "3:53",
+   "C": "2:47",
+   "D": "4:10",
+   "total_AB": "15:53",
+   "total": "22:50",
+   "B_bloques": 4,
+   "C_ajustado": "2:40",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 14,
+   "resta": 2,
+   "B": "3:27",
+   "C": "3:53",
+   "D": "5:50",
+   "total_AB": "18:27",
+   "total": "28:10",
+   "B_bloques": 3,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 14,
+   "resta": 1,
+   "B": "4:27",
+   "C": "3:53",
+   "D": "5:50",
+   "total_AB": "19:27",
+   "total": "29:10",
+   "B_bloques": 4,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 14,
+   "resta": 0,
+   "B": "5:27",
+   "C": "3:53",
+   "D": "5:50",
+   "total_AB": "20:27",
+   "total": "30:10",
+   "B_bloques": 5,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 14,
+   "resta": 2,
+   "B": "1:27",
+   "C": "3:53",
+   "D": "5:50",
+   "total_AB": "17:27",
+   "total": "27:10",
+   "B_bloques": 1,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 0,
+    "reunion_departamento": 1,
+    "organizacion": 0
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 14,
+   "resta": 1,
+   "B": "3:27",
+   "C": "3:53",
+   "D": "5:50",
+   "total_AB": "19:27",
+   "total": "29:10",
+   "B_bloques": 3,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 14,
+   "resta": 0,
+   "B": "5:27",
+   "C": "3:53",
+   "D": "5:50",
+   "total_AB": "21:27",
+   "total": "31:10",
+   "B_bloques": 5,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 17,
+   "resta": 2,
+   "B": "4:37",
+   "C": "4:43",
+   "D": "7:05",
+   "total_AB": "22:37",
+   "total": "34:25",
+   "B_bloques": 5,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 17,
+   "resta": 1,
+   "B": "5:37",
+   "C": "4:43",
+   "D": "7:05",
+   "total_AB": "23:37",
+   "total": "35:25",
+   "B_bloques": 6,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  },
+  {
+   "de_mas": 1,
+   "B_sin_restar": 0,
+   "lectivas": 17,
+   "resta": 0,
+   "B": "6:37",
+   "C": "4:43",
+   "D": "7:05",
+   "total_AB": "24:37",
+   "total": "36:25",
+   "B_bloques": 7,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 17,
+   "resta": 2,
+   "B": "2:37",
+   "C": "4:43",
+   "D": "7:05",
+   "total_AB": "21:37",
+   "total": "33:25",
+   "B_bloques": 3,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 1,
+    "reunion_departamento": 1,
+    "organizacion": 1
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 17,
+   "resta": 1,
+   "B": "4:37",
+   "C": "4:43",
+   "D": "7:05",
+   "total_AB": "23:37",
+   "total": "35:25",
+   "B_bloques": 5,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 0,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 2
+   }
+  },
+  {
+   "de_mas": 2,
+   "B_sin_restar": 0,
+   "lectivas": 17,
+   "resta": 0,
+   "B": "6:37",
+   "C": "4:43",
+   "D": "7:05",
+   "total_AB": "25:37",
+   "total": "37:25",
+   "B_bloques": 7,
+   "C_ajustado": "4:20",
+   "actividades": {
+    "guardia": 1,
+    "tutoria": 2,
+    "reunion_departamento": 1,
+    "organizacion": 3
+   }
+  }
+ ],
+ "patron_itinerante": {
+  "0": {
+   "reunion_departamento": 0,
+   "atencion_familias": 0,
+   "guardia": 0,
+   "organizacion": 0
+  },
+  "1": {
+   "reunion_departamento": 1,
+   "atencion_familias": 0,
+   "guardia": 0,
+   "organizacion": 0
+  },
+  "2": {
+   "reunion_departamento": 1,
+   "atencion_familias": 1,
+   "guardia": 0,
+   "organizacion": 0
+  },
+  "3": {
+   "reunion_departamento": 1,
+   "atencion_familias": 1,
+   "guardia": 0,
+   "organizacion": 1
+  },
+  "4": {
+   "reunion_departamento": 1,
+   "atencion_familias": 1,
+   "guardia": 1,
+   "organizacion": 1
+  },
+  "5": {
+   "reunion_departamento": 1,
+   "atencion_familias": 1,
+   "guardia": 1,
+   "organizacion": 2
+  },
+  "6": {
+   "reunion_departamento": 1,
+   "atencion_familias": 1,
+   "guardia": 2,
+   "organizacion": 2
+  },
+  "7": {
+   "reunion_departamento": 1,
+   "atencion_familias": 1,
+   "guardia": 2,
+   "organizacion": 3
+  }
+ },
+ "casos_itinerancia": [
+  {
+   "lectivas": [
+    14,
+    4,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 14,
+      "de_mas": 0,
+      "B_horas": 5,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "3:53",
+      "D": "5:50",
+      "total_AB": "19:00",
+      "total": "28:43"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "6:00",
+      "total": "8:47"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    16,
+    1,
+    1
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 3,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "35:30",
+    "centros": [
+     {
+      "lectivas": 16,
+      "de_mas": 2,
+      "B_horas": 2,
+      "B_restado": 4,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "4:26",
+      "D": "6:40",
+      "total_AB": "20:00",
+      "total": "31:06"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:42"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    6,
+    6,
+    6
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "9:00",
+      "total": "13:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    1
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 3,
+    "lectivas_totales": 3,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "1:00",
+    "D_total": "1:15",
+    "jornada_total": "6:15",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    17,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 17,
+      "de_mas": 0,
+      "B_horas": 7,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 3,
+      "tutoria": 0,
+      "C": "4:43",
+      "D": "7:05",
+      "total_AB": "24:00",
+      "total": "35:48"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    10,
+    8,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 10,
+      "de_mas": 0,
+      "B_horas": 4,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:47",
+      "D": "4:10",
+      "total_AB": "14:00",
+      "total": "20:57"
+     },
+     {
+      "lectivas": 8,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:13",
+      "D": "3:20",
+      "total_AB": "11:00",
+      "total": "16:33"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 2,
+    "lectivas_totales": 2,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "0:20",
+    "D_total": "0:50",
+    "jornada_total": "4:10",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:35"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:35"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    7,
+    7,
+    4
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:56",
+      "D": "2:55",
+      "total_AB": "10:00",
+      "total": "14:51"
+     },
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:57",
+      "D": "2:55",
+      "total_AB": "10:00",
+      "total": "14:52"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "5:00",
+      "total": "7:47"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    14,
+    4,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 14,
+      "de_mas": 0,
+      "B_horas": 6,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "3:53",
+      "D": "5:50",
+      "total_AB": "20:00",
+      "total": "29:43"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "5:00",
+      "total": "7:47"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    16,
+    1,
+    1
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 3,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "35:30",
+    "centros": [
+     {
+      "lectivas": 16,
+      "de_mas": 2,
+      "B_horas": 3,
+      "B_restado": 4,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "4:26",
+      "D": "6:40",
+      "total_AB": "21:00",
+      "total": "32:06"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    6,
+    6,
+    6
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "9:00",
+      "total": "13:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    1
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 3,
+    "lectivas_totales": 3,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "1:00",
+    "D_total": "1:15",
+    "jornada_total": "6:15",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    17,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 17,
+      "de_mas": 0,
+      "B_horas": 7,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 3,
+      "tutoria": 0,
+      "C": "4:43",
+      "D": "7:05",
+      "total_AB": "24:00",
+      "total": "35:48"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    10,
+    8,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 10,
+      "de_mas": 0,
+      "B_horas": 4,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:47",
+      "D": "4:10",
+      "total_AB": "14:00",
+      "total": "20:57"
+     },
+     {
+      "lectivas": 8,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:13",
+      "D": "3:20",
+      "total_AB": "11:00",
+      "total": "16:33"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 2,
+    "lectivas_totales": 2,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "0:20",
+    "D_total": "0:50",
+    "jornada_total": "4:10",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:35"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:35"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    7,
+    7,
+    4
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:56",
+      "D": "2:55",
+      "total_AB": "10:00",
+      "total": "14:51"
+     },
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:57",
+      "D": "2:55",
+      "total_AB": "10:00",
+      "total": "14:52"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "5:00",
+      "total": "7:47"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    14,
+    4,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 14,
+      "de_mas": 0,
+      "B_horas": 5,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "3:53",
+      "D": "5:50",
+      "total_AB": "19:00",
+      "total": "28:43"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "6:00",
+      "total": "8:47"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    16,
+    1,
+    1
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 3,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "35:30",
+    "centros": [
+     {
+      "lectivas": 16,
+      "de_mas": 2,
+      "B_horas": 2,
+      "B_restado": 4,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "4:26",
+      "D": "6:40",
+      "total_AB": "20:00",
+      "total": "31:06"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:42"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    6,
+    6,
+    6
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "9:00",
+      "total": "13:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    1
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 3,
+    "lectivas_totales": 3,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "1:00",
+    "D_total": "1:15",
+    "jornada_total": "6:15",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    17,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 17,
+      "de_mas": 0,
+      "B_horas": 6,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "4:43",
+      "D": "7:05",
+      "total_AB": "23:00",
+      "total": "34:48"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:42"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    10,
+    8,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 10,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:47",
+      "D": "4:10",
+      "total_AB": "13:00",
+      "total": "19:57"
+     },
+     {
+      "lectivas": 8,
+      "de_mas": 0,
+      "B_horas": 4,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:13",
+      "D": "3:20",
+      "total_AB": "12:00",
+      "total": "17:33"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 2,
+    "lectivas_totales": 2,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "0:20",
+    "D_total": "0:50",
+    "jornada_total": "4:10",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:35"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:35"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    7,
+    7,
+    4
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:56",
+      "D": "2:55",
+      "total_AB": "10:00",
+      "total": "14:51"
+     },
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:57",
+      "D": "2:55",
+      "total_AB": "9:00",
+      "total": "13:52"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "6:00",
+      "total": "8:47"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    14,
+    4,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 14,
+      "de_mas": 0,
+      "B_horas": 6,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "3:53",
+      "D": "5:50",
+      "total_AB": "20:00",
+      "total": "29:43"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "5:00",
+      "total": "7:47"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    16,
+    1,
+    1
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 3,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "35:30",
+    "centros": [
+     {
+      "lectivas": 16,
+      "de_mas": 2,
+      "B_horas": 3,
+      "B_restado": 4,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "4:26",
+      "D": "6:40",
+      "total_AB": "21:00",
+      "total": "32:06"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    6,
+    6,
+    6
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "9:00",
+      "total": "13:10"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:10"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    1
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 3,
+    "lectivas_totales": 3,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "1:00",
+    "D_total": "1:15",
+    "jornada_total": "6:15",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:45"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:20",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:45"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    17,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 17,
+      "de_mas": 0,
+      "B_horas": 7,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 3,
+      "tutoria": 0,
+      "C": "4:43",
+      "D": "7:05",
+      "total_AB": "24:00",
+      "total": "35:48"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:42"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    10,
+    8,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 10,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:47",
+      "D": "4:10",
+      "total_AB": "13:00",
+      "total": "19:57"
+     },
+     {
+      "lectivas": 8,
+      "de_mas": 0,
+      "B_horas": 4,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:13",
+      "D": "3:20",
+      "total_AB": "12:00",
+      "total": "17:33"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    1,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 2,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 2,
+    "lectivas_totales": 2,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "0:20",
+    "D_total": "0:50",
+    "jornada_total": "4:10",
+    "centros": [
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "1:00",
+      "total": "1:35"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:10",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:35"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    7,
+    7,
+    4
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:56",
+      "D": "2:55",
+      "total_AB": "10:00",
+      "total": "14:51"
+     },
+     {
+      "lectivas": 7,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:57",
+      "D": "2:55",
+      "total_AB": "9:00",
+      "total": "13:52"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "6:00",
+      "total": "8:47"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    18,
+    0,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 18,
+      "de_mas": 0,
+      "B_horas": 7,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 3,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "25:00",
+      "total": "37:30"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    0,
+    0,
+    18
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     null,
+     null,
+     {
+      "lectivas": 18,
+      "de_mas": 0,
+      "B_horas": 7,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 3,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "25:00",
+      "total": "37:30"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    0,
+    9,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 9,
+    "lectivas_totales": 9,
+    "B_total": 4,
+    "B_sin_restar": 0,
+    "C_total": "2:00",
+    "D_total": "3:45",
+    "jornada_total": "18:45",
+    "centros": [
+     null,
+     {
+      "lectivas": 9,
+      "de_mas": 0,
+      "B_horas": 4,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:00",
+      "D": "3:45",
+      "total_AB": "13:00",
+      "total": "18:45"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    18,
+    0,
+    0
+   ],
+   "de_mas": [
+    1,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 19,
+    "B_total": 5,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "36:30",
+    "centros": [
+     {
+      "lectivas": 18,
+      "de_mas": 1,
+      "B_horas": 5,
+      "B_restado": 2,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "24:00",
+      "total": "36:30"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    18,
+    0,
+    0
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 3,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "35:30",
+    "centros": [
+     {
+      "lectivas": 18,
+      "de_mas": 2,
+      "B_horas": 3,
+      "B_restado": 4,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "23:00",
+      "total": "35:30"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    9,
+    9,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 9,
+      "de_mas": 0,
+      "B_horas": 4,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:30",
+      "D": "3:45",
+      "total_AB": "13:00",
+      "total": "19:15"
+     },
+     {
+      "lectivas": 9,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:30",
+      "D": "3:45",
+      "total_AB": "12:00",
+      "total": "18:15"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    2,
+    2,
+    2
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 6,
+    "lectivas_totales": 6,
+    "B_total": 2,
+    "B_sin_restar": 0,
+    "C_total": "2:00",
+    "D_total": "2:30",
+    "jornada_total": "12:30",
+    "centros": [
+     {
+      "lectivas": 2,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:40",
+      "D": "0:50",
+      "total_AB": "3:00",
+      "total": "4:30"
+     },
+     {
+      "lectivas": 2,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:40",
+      "D": "0:50",
+      "total_AB": "3:00",
+      "total": "4:30"
+     },
+     {
+      "lectivas": 2,
+      "de_mas": 0,
+      "B_horas": 0,
+      "B_restado": 0,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:40",
+      "D": "0:50",
+      "total_AB": "2:00",
+      "total": "3:30"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    16,
+    2,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 16,
+      "de_mas": 0,
+      "B_horas": 6,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "4:27",
+      "D": "6:40",
+      "total_AB": "22:00",
+      "total": "33:07"
+     },
+     {
+      "lectivas": 2,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:33",
+      "D": "0:50",
+      "total_AB": "3:00",
+      "total": "4:23"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    13,
+    4,
+    1
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 18,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 13,
+      "de_mas": 0,
+      "B_horas": 5,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "3:36",
+      "D": "5:25",
+      "total_AB": "18:00",
+      "total": "27:01"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "5:00",
+      "total": "7:47"
+     },
+     {
+      "lectivas": 1,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:17",
+      "D": "0:25",
+      "total_AB": "2:00",
+      "total": "2:42"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    1,
+    0,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  },
+  {
+   "lectivas": [
+    19,
+    0,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  },
+  {
+   "lectivas": [
+    21,
+    0,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  },
+  {
+   "lectivas": [
+    4.5,
+    4,
+    0
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  },
+  {
+   "lectivas": [
+    12,
+    7,
+    2
+   ],
+   "de_mas": [
+    0,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  },
+  {
+   "lectivas": [
+    18,
+    0,
+    0
+   ],
+   "de_mas": [
+    1,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 1,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 19,
+    "B_total": 6,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 18,
+      "de_mas": 1,
+      "B_horas": 6,
+      "B_restado": 1,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "25:00",
+      "total": "37:30"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    18,
+    0,
+    0
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 1,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 5,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 18,
+      "de_mas": 2,
+      "B_horas": 5,
+      "B_restado": 2,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "25:00",
+      "total": "37:30"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    18,
+    0,
+    0
+   ],
+   "de_mas": [
+    1,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 0,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 19,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "38:30",
+    "centros": [
+     {
+      "lectivas": 18,
+      "de_mas": 1,
+      "B_horas": 7,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 3,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "26:00",
+      "total": "38:30"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    18,
+    0,
+    0
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 0,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "39:30",
+    "centros": [
+     {
+      "lectivas": 18,
+      "de_mas": 2,
+      "B_horas": 7,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 2,
+      "organizacion": 3,
+      "tutoria": 0,
+      "C": "5:00",
+      "D": "7:30",
+      "total_AB": "27:00",
+      "total": "39:30"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    14,
+    4,
+    0
+   ],
+   "de_mas": [
+    0,
+    2,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 1,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 5,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 14,
+      "de_mas": 0,
+      "B_horas": 5,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "3:53",
+      "D": "5:50",
+      "total_AB": "19:00",
+      "total": "28:43"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 2,
+      "B_horas": 0,
+      "B_restado": 2,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "6:00",
+      "total": "8:47"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    12,
+    6,
+    0
+   ],
+   "de_mas": [
+    0,
+    2,
+    0
+   ],
+   "criterio": "Al centro con menos lectivas",
+   "adscripcion": 2,
+   "resta": 0,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "39:30",
+    "centros": [
+     {
+      "lectivas": 12,
+      "de_mas": 0,
+      "B_horas": 4,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "3:20",
+      "D": "5:00",
+      "total_AB": "16:00",
+      "total": "24:20"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 2,
+      "B_horas": 3,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "1:40",
+      "D": "2:30",
+      "total_AB": "11:00",
+      "total": "15:10"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    10,
+    5,
+    3
+   ],
+   "de_mas": [
+    0,
+    0,
+    2
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 1,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 5,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "37:30",
+    "centros": [
+     {
+      "lectivas": 10,
+      "de_mas": 0,
+      "B_horas": 3,
+      "B_restado": 1,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:47",
+      "D": "4:10",
+      "total_AB": "13:00",
+      "total": "19:57"
+     },
+     {
+      "lectivas": 5,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:23",
+      "D": "2:05",
+      "total_AB": "7:00",
+      "total": "10:28"
+     },
+     {
+      "lectivas": 3,
+      "de_mas": 2,
+      "B_horas": 0,
+      "B_restado": 1,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:50",
+      "D": "1:15",
+      "total_AB": "5:00",
+      "total": "7:05"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    15,
+    3,
+    0
+   ],
+   "de_mas": [
+    0,
+    2,
+    0
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 2,
+   "resta": 0,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 20,
+    "B_total": 7,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "39:30",
+    "centros": [
+     {
+      "lectivas": 15,
+      "de_mas": 0,
+      "B_horas": 5,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 1,
+      "organizacion": 2,
+      "tutoria": 0,
+      "C": "4:10",
+      "D": "6:15",
+      "total_AB": "20:00",
+      "total": "30:25"
+     },
+     {
+      "lectivas": 3,
+      "de_mas": 2,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:50",
+      "D": "1:15",
+      "total_AB": "7:00",
+      "total": "9:05"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    14,
+    0,
+    0
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 14,
+    "lectivas_totales": 16,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "4:20",
+    "D_total": "5:50",
+    "jornada_total": "27:10",
+    "centros": [
+     {
+      "lectivas": 14,
+      "de_mas": 2,
+      "B_horas": 1,
+      "B_restado": 4,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "4:20",
+      "D": "5:50",
+      "total_AB": "17:00",
+      "total": "27:10"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    14,
+    4,
+    0
+   ],
+   "de_mas": [
+    1,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 18,
+    "lectivas_totales": 19,
+    "B_total": 5,
+    "B_sin_restar": 0,
+    "C_total": "5:00",
+    "D_total": "7:30",
+    "jornada_total": "36:30",
+    "centros": [
+     {
+      "lectivas": 14,
+      "de_mas": 1,
+      "B_horas": 3,
+      "B_restado": 2,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "3:53",
+      "D": "5:50",
+      "total_AB": "18:00",
+      "total": "27:43"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:07",
+      "D": "1:40",
+      "total_AB": "6:00",
+      "total": "8:47"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    4,
+    0,
+    0
+   ],
+   "de_mas": [
+    2,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 4,
+    "lectivas_totales": 6,
+    "B_total": 0,
+    "B_sin_restar": 2,
+    "C_total": "0:40",
+    "D_total": "1:40",
+    "jornada_total": "8:20",
+    "centros": [
+     {
+      "lectivas": 4,
+      "de_mas": 2,
+      "B_horas": 0,
+      "B_restado": 2,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:40",
+      "D": "1:40",
+      "total_AB": "6:00",
+      "total": "8:20"
+     },
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    6,
+    6,
+    0
+   ],
+   "de_mas": [
+    0,
+    2,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 12,
+    "lectivas_totales": 14,
+    "B_total": 1,
+    "B_sin_restar": 0,
+    "C_total": "3:00",
+    "D_total": "5:00",
+    "jornada_total": "23:00",
+    "centros": [
+     {
+      "lectivas": 6,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 2,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:30",
+      "D": "2:30",
+      "total_AB": "7:00",
+      "total": "11:00"
+     },
+     {
+      "lectivas": 6,
+      "de_mas": 2,
+      "B_horas": 0,
+      "B_restado": 2,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:30",
+      "D": "2:30",
+      "total_AB": "8:00",
+      "total": "12:00"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    10,
+    5,
+    0
+   ],
+   "de_mas": [
+    1,
+    1,
+    0
+   ],
+   "criterio": "Al centro con más lectivas",
+   "adscripcion": 2,
+   "resta": 1,
+   "esperado": {
+    "lectivas_contratadas": 15,
+    "lectivas_totales": 17,
+    "B_total": 4,
+    "B_sin_restar": 0,
+    "C_total": "4:00",
+    "D_total": "6:15",
+    "jornada_total": "31:15",
+    "centros": [
+     {
+      "lectivas": 10,
+      "de_mas": 1,
+      "B_horas": 3,
+      "B_restado": 1,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 1,
+      "tutoria": 0,
+      "C": "2:40",
+      "D": "4:10",
+      "total_AB": "14:00",
+      "total": "20:50"
+     },
+     {
+      "lectivas": 5,
+      "de_mas": 1,
+      "B_horas": 1,
+      "B_restado": 1,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:20",
+      "D": "2:05",
+      "total_AB": "7:00",
+      "total": "10:25"
+     },
+     null
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    8,
+    4,
+    2
+   ],
+   "de_mas": [
+    0,
+    0,
+    1
+   ],
+   "criterio": "Al centro de adscripción",
+   "adscripcion": 3,
+   "resta": 2,
+   "esperado": {
+    "lectivas_contratadas": 14,
+    "lectivas_totales": 15,
+    "B_total": 3,
+    "B_sin_restar": 0,
+    "C_total": "4:20",
+    "D_total": "5:50",
+    "jornada_total": "28:10",
+    "centros": [
+     {
+      "lectivas": 8,
+      "de_mas": 0,
+      "B_horas": 2,
+      "B_restado": 1,
+      "reunion_departamento": 1,
+      "atencion_familias": 1,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "2:29",
+      "D": "3:20",
+      "total_AB": "10:00",
+      "total": "15:49"
+     },
+     {
+      "lectivas": 4,
+      "de_mas": 0,
+      "B_horas": 1,
+      "B_restado": 0,
+      "reunion_departamento": 1,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "1:14",
+      "D": "1:40",
+      "total_AB": "5:00",
+      "total": "7:54"
+     },
+     {
+      "lectivas": 2,
+      "de_mas": 1,
+      "B_horas": 0,
+      "B_restado": 1,
+      "reunion_departamento": 0,
+      "atencion_familias": 0,
+      "guardia": 0,
+      "organizacion": 0,
+      "tutoria": 0,
+      "C": "0:37",
+      "D": "0:50",
+      "total_AB": "3:00",
+      "total": "4:27"
+     }
+    ]
+   }
+  },
+  {
+   "lectivas": [
+    10,
+    0,
+    0
+   ],
+   "de_mas": [
+    3,
+    0,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  },
+  {
+   "lectivas": [
+    10,
+    0,
+    0
+   ],
+   "de_mas": [
+    0,
+    1,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  },
+  {
+   "lectivas": [
+    10,
+    5,
+    0
+   ],
+   "de_mas": [
+    2,
+    1,
+    0
+   ],
+   "criterio": "Proporcional: al que más le falte",
+   "adscripcion": 1,
+   "resta": 2,
+   "esperado": null
+  }
+ ]
+}
