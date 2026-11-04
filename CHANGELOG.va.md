@@ -4,6 +4,12 @@ Registre de canvis d'Itineràncies (web i Excel). La versió i la data ixen tamb
 
 <!-- Traducció de CHANGELOG.md: mantín les mateixes entrades i el mateix format. -->
 
+## 1.0.2 — 4-11-2026
+
+### Web i Excel
+- Lectives de més: la jornada total és sempre la del contracte. Per cada lectiva de més es continuen restant les complementàries que s'indiquen (2 per defecte) i la preparació (D) compensa la diferència: amb 18 + 1 lectives, 5 complementàries i 8:30 de preparació (37:30); amb 18 + 2, 3 i 9:30. Abans la preparació no canviava i la jornada baixava a 36:30 o 35:30.
+- Itinerància: la preparació compensa en cada centre (puja en el que perd complementàries i baixa en el que imparteix les lectives de més), així la part exacta de cada centre és la del contracte.
+
 ## 1.0.1 — 4-11-2026
 
 ### Excel

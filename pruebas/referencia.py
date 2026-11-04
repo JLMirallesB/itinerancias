@@ -18,9 +18,11 @@ RESTA_POR_LECTIVA_EXTRA = 2  # h de B que se restan por cada lectiva de más (0-
 MAX_DE_MAS = 2             # lectivas de más sobre las contratadas (decidido el 2-11-2026)
 
 # Lectivas de más (2-11-2026): un docente puede impartir hasta 2 lectivas más de las contratadas,
-# también con contrato parcial. Por cada una se restan `resta` horas de B; C, D y la proporción
-# salen de las contratadas. B nunca baja de 0 (lo que no se puede restar se avisa). Las filas de
-# 19 y 20 lectivas de las tablas son 18 contratadas + 1 o 2 de más.
+# también con contrato parcial. Por cada una se restan `resta` horas de B; C y la proporción salen
+# de las contratadas. B nunca baja de 0 (lo que no se puede restar se avisa). La preparación (D)
+# compensa la diferencia para que la jornada total sea la del contrato (4-11-2026): con la resta de
+# 2 h, D sube 1 h por cada lectiva de más (18 + 1 → D 8:30, jornada 37:30). D no baja de 0. Las
+# filas de 19 y 20 lectivas de las tablas son 18 contratadas + 1 o 2 de más.
 
 CRITERIOS = ["Proporcional: al que más le falte", "Al centro con más lectivas",
              "Al centro con menos lectivas", "Al centro de adscripción"]
@@ -75,11 +77,18 @@ def base(L):
             red(PREPARACION * 60 * L / LECTIVAS_COMPLETA))
 
 
+def d_con_extra(d, restado_min, extra):
+    """D con lectivas de más: compensa lo que la jornada gana o pierde (extra·60 − lo restado de B)
+    para que siga siendo la del contrato. No baja de 0."""
+    return max(0, d + restado_min - extra * 60)
+
+
 def proporcional(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
     """Hoja «Reparto proporcional»: minutos de B, C y D para L lectivas (2-20) y las de más."""
     L, extra = normalizar(L, extra)
     b, c, d = base(L)
-    return max(0, b - resta * extra * 60), c, d
+    restado = min(b, resta * extra * 60)
+    return b - restado, c, d_con_extra(d, restado, extra)
 
 
 def bloques(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
@@ -88,7 +97,8 @@ def bloques(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
     b, c, d = base(L)
     horas_b = red(COMPLEMENTARIAS * L / LECTIVAS_COMPLETA)  # 3,5 → 4
     c_ajustado = c - (horas_b * 60 - b)   # el cómputo mensual absorbe el redondeo
-    return max(0, horas_b - resta * extra), c_ajustado, d
+    restado = min(horas_b, resta * extra)
+    return horas_b - restado, c_ajustado, d_con_extra(d, restado * 60, extra)
 
 
 def falta_b(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
@@ -108,7 +118,8 @@ def itinerancia(lectivas, criterio=0, adscripcion=1, resta=RESTA_POR_LECTIVA_EXT
     """Hoja «Itinerancia». lectivas: contratadas en cada centro, lista de 2 o 3 enteros (0 = centro
     no usado); extra: lectivas de más en cada centro (0-2, como mucho 2 en total y solo donde hay
     contratadas). Devuelve None si las contratadas no suman un entero entre 2 y 18 o las de más no
-    son válidas. Las de más restan B en su centro (si no llega, en los otros); C y D no cambian."""
+    son válidas. Las de más restan B en su centro (si no llega, en los otros); C no cambia y D compensa
+    en cada centro (lo restado allí − sus lectivas de más) para que la jornada sea la del contrato."""
     extra = list(extra) if extra else [0] * len(lectivas)
     L = sum(lectivas)
     if not (2 <= L <= LECTIVAS_COMPLETA and L == int(L)):
@@ -150,6 +161,16 @@ def itinerancia(lectivas, criterio=0, adscripcion=1, resta=RESTA_POR_LECTIVA_EXT
         b[i] -= q
         quitado[i] += q
         pendiente -= q
+    # D compensa en cada centro: + lo restado allí, − sus lectivas de más. Si un centro se quedara
+    # por debajo de 0, lo que falta se quita del centro con más D (empate → número menor).
+    d = [x + (q - e) * 60 for x, q, e in zip(d, quitado, extra)]
+    deficit = sum(-x for x in d if x < 0)
+    d = [max(0, x) for x in d]
+    for i in sorted(range(n), key=lambda i: (-d[i], i)):
+        q = min(d[i], deficit)
+        d[i] -= q
+        deficit -= q
+    d_tot = sum(d)
     centros = []
     for i in range(n):
         if lectivas[i] <= 0:

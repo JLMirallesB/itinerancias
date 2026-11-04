@@ -66,11 +66,18 @@ const base = (L) => ({
   d: red((PREPARACION * 60 * L) / LECTIVAS_COMPLETA),
 });
 
+/**
+ * D con lectivas de más: compensa lo que la jornada gana o pierde (extra·60 − lo restado de B) para
+ * que siga siendo la del contrato (4-11-2026; con la resta de 2 h, +1 h por lectiva de más). No baja de 0.
+ */
+export const dConExtra = (d, restadoMin, extra) => Math.max(0, d + restadoMin - extra * 60);
+
 /** Hoja «Reparto proporcional»: minutos de B, C y D para L lectivas (2-20) y las de más. */
 export function proporcional(L0, resta = RESTA_POR_DEFECTO, extra0 = 0) {
   const [L, extra] = normalizar(L0, extra0);
   const { b, c, d } = base(L);
-  return { b: Math.max(0, b - resta * extra * 60), c, d, faltaMin: Math.max(0, resta * extra * 60 - b) };
+  const restado = Math.min(b, resta * extra * 60);
+  return { b: b - restado, c, d: dConExtra(d, restado, extra), faltaMin: Math.max(0, resta * extra * 60 - b) };
 }
 
 /** Hoja «Complementarias por bloques»: horas B enteras, C ajustado y D (minutos). */
@@ -78,7 +85,8 @@ export function bloques(L0, resta = RESTA_POR_DEFECTO, extra0 = 0) {
   const [L, extra] = normalizar(L0, extra0);
   const { b, c, d } = base(L);
   const horasB0 = red((COMPLEMENTARIAS * L) / LECTIVAS_COMPLETA); // 3,5 → 4
-  return { horasB: Math.max(0, horasB0 - resta * extra), c: c - (horasB0 * 60 - b), d, faltaB: Math.max(0, resta * extra - horasB0) };
+  const restado = Math.min(horasB0, resta * extra);
+  return { horasB: horasB0 - restado, c: c - (horasB0 * 60 - b), d: dConExtra(d, restado * 60, extra), faltaB: Math.max(0, resta * extra - horasB0) };
 }
 
 export function actividadesBloques(L0, resta = RESTA_POR_DEFECTO, extra0 = 0) {
@@ -162,11 +170,21 @@ export function itinerancia(lectivas, criterio = 0, adscripcion = 1, resta = RES
     const q = Math.min(b[i], faltaB);
     b[i] -= q; quitado[i] += q; faltaB -= q;
   }
+  // D compensa en cada centro: + lo restado allí, − sus lectivas de más. Si un centro quedara por
+  // debajo de 0, lo que falta sale del centro con más D (empate → número menor).
+  ls.forEach((_, i) => { d[i] += (quitado[i] - ex[i]) * 60; });
+  let deficit = d.reduce((a, x) => a + Math.max(0, -x), 0);
+  ls.forEach((_, i) => { d[i] = Math.max(0, d[i]); });
+  for (const i of [...Array(n).keys()].sort((x, y) => d[y] - d[x] || x - y)) {
+    const q = Math.min(d[i], deficit);
+    d[i] -= q; deficit -= q;
+  }
+  const dFinal = d.reduce((a, x) => a + x, 0);
 
   const jornada0 = L * 60 + horasB0 * 60 + cTot + dTot; // la del contrato
   const E = ex.reduce((a, x) => a + x, 0);
   const horasB = b.reduce((a, x) => a + x, 0);
-  const jornada = (L + E) * 60 + horasB * 60 + cTot + dTot;
+  const jornada = (L + E) * 60 + horasB * 60 + cTot + dFinal;
   const centros = ls.map((l, i) => {
     if (l <= 0) return null;
     const li = l + ex[i];
@@ -175,10 +193,10 @@ export function itinerancia(lectivas, criterio = 0, adscripcion = 1, resta = RES
       actividades: actividadesItinerante(b[i]),
       totalAB: li * 60 + b[i] * 60,
       total: li * 60 + b[i] * 60 + c[i] + d[i],
-      exacta: (jornada0 * l) / L + ex[i] * 60 * (1 - resta),
+      exacta: (jornada0 * l) / L,
     };
   });
-  return { Lc: L, L: L + E, extra: E, horasB, faltaB, c: cTot, d: dTot, jornada, centros };
+  return { Lc: L, L: L + E, extra: E, horasB, faltaB, c: cTot, d: dFinal, jornada, centros };
 }
 
 /** Totales que deben respetar las propuestas de reparto (para la negociación). */
@@ -188,7 +206,10 @@ export function totalesDocente(lectivas, resta = RESTA_POR_DEFECTO, extra = null
   const Lc = ls.reduce((a, b) => a + b, 0);
   const E = ex.reduce((a, b) => a + b, 0);
   if (!(Lc >= 2 && Lc <= LECTIVAS_COMPLETA && Number.isInteger(Lc)) || E > MAX_DE_MAS) return null;
-  const { horasB: horasB0, c, d } = bloques(Lc, resta);
-  const horasB = Math.max(0, horasB0 - resta * E);
-  return { Lc, L: Lc + E, extra: E, horasB0, horasB, faltaB: Math.max(0, resta * E - horasB0), c, d, jornada: (Lc + E) * 60 + horasB * 60 + c + d };
+  const { horasB: horasB0, c, d: d0 } = bloques(Lc, resta);
+  const restado = Math.min(horasB0, resta * E);
+  const horasB = horasB0 - restado;
+  const d = dConExtra(d0, restado * 60, E);
+  const jornada0 = Lc * 60 + horasB0 * 60 + c + d0; // la del contrato
+  return { Lc, L: Lc + E, extra: E, horasB0, horasB, faltaB: Math.max(0, resta * E - horasB0), c, d0, d, jornada0, jornada: (Lc + E) * 60 + horasB * 60 + c + d };
 }

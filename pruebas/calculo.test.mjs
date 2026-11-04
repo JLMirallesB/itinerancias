@@ -75,3 +75,14 @@ test("leerHM", () => {
   assert.equal(k.leerHM("5:7"), null);
   assert.equal(k.leerHM("abc"), null);
 });
+
+test("con lectivas de más la jornada sigue siendo la del contrato (la preparación compensa)", () => {
+  for (const resta of [0, 1, 2]) for (const extra of [1, 2]) {
+    const f = k.fila(18, resta, extra);
+    assert.equal(k.hm(f.total), "37:30");
+    assert.equal(f.d, 450 + (resta - 1) * extra * 60);
+  }
+  const t = k.totalesDocente([12, 0], 2, [1, 0]); // contrato 12 + 1 de más
+  assert.equal(k.hm(t.jornada), "25:00");
+  assert.equal(k.hm(t.d), "6:00");
+});

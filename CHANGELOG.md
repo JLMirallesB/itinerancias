@@ -6,6 +6,12 @@ Registro de cambios de Itinerancias (web y Excel). La versión y la fecha salen 
 cambio. Al publicar, sube también app/version.js y la celda B30 de la Portada del Excel, y escribe
 la misma entrada en valenciano en CHANGELOG.va.md. -->
 
+## 1.0.2 — 4-11-2026
+
+### Web y Excel
+- Lectivas de más: la jornada total es siempre la del contrato. Por cada lectiva de más se siguen restando las complementarias que se indiquen (2 por defecto) y la preparación (D) compensa la diferencia: con 18 + 1 lectivas, 5 complementarias y 8:30 de preparación (37:30); con 18 + 2, 3 y 9:30. Antes la preparación no cambiaba y la jornada bajaba a 36:30 o 35:30.
+- Itinerancia: la preparación compensa en cada centro (sube en el que pierde complementarias y baja en el que imparte las lectivas de más), así la parte exacta de cada centro es la del contrato.
+
 ## 1.0.1 — 4-11-2026
 
 ### Excel

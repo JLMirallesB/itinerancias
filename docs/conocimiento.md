@@ -31,7 +31,17 @@ cómputo mensual (tipo C)**, como en la tabla «Temps parcial» de la GVA.
 
 **Regla de 19 y 20 lectivas** (el usuario dice que es de una norma superior; **no
 comprobada** por Claude): por cada lectiva por encima de 18 se restan **2 h de B**, y nada
-más. Con 19: B = 5, A+B = 24, jornada 36:30. Con 20: B = 3, A+B = 23, jornada 35:30. Máximo 20.
+más. Con 19: B = 5, A+B = 24. Con 20: B = 3, A+B = 23. Máximo 20.
+
+**Corrección del 4-11-2026 (usuario):** la jornada de un contrato completo es siempre 37:30. Cada
+lectiva de más quita 2 complementarias y **la preparación (D) sube** lo que haga falta: con 19,
+D = 8:30; con 20, D = 9:30; jornada 37:30 en los dos casos. Antes la herramienta daba 36:30 y 35:30
+(D sin tocar); se corrigió en la 1.0.2. Regla general: D = D del contrato + (h restadas de B − lectivas
+de más) · 60, de modo que la jornada total es la del contrato; con resta 1 D no cambia y con resta 0
+baja 1 h por lectiva de más (decisión de Claude para mantener la jornada; consultar si se usa). D no
+baja de 0. En itinerancia D compensa en cada centro (+ lo restado allí, − sus lectivas de más; si un
+centro quedara en negativo, lo que falta sale del de más D), así la parte exacta de cada centro es la
+del contrato.
 
 ## 2. Reparto proporcional (hoja «Reparto proporcional»)
 
@@ -196,13 +206,13 @@ La hoja proporcional anterior del usuario tenía 14 lect. → B 5:26 (debe 5:27)
   al cambiar los datos y hay un cuadro con el enlace y «Copiar»; al ir a otra pestaña se quita.
 - **Lectivas de más** (decisión del 2-11-2026, caso real en el conservatorio): un docente puede
   impartir hasta 2 lectivas más de las contratadas, también con contrato parcial. Por cada una se
-  restan de B las horas de la resta (0-2); C, D, la proporción entre centros y la parte exacta salen
-  de las contratadas. B no baja de 0: lo que no se puede restar se avisa. En itinerancia se restan
+  restan de B las horas de la resta (0-2); C, la proporción entre centros y la parte exacta salen
+  de las contratadas, y D compensa para que la jornada sea la del contrato (4-11-2026, ver § 1). B no baja de 0: lo que no se puede restar se avisa. En itinerancia se restan
   en el centro donde se imparten; si ese centro no tiene B suficiente, el resto sale del centro con
   más horas B (empate → número menor), para que la jornada del docente sea la que toca. Las filas
   de 19 y 20 de las tablas son 18 contratadas + 1 o 2 de más (mismos resultados que antes). Con
   lectivas de más en un centro, el desglose sigue el orden de 19-20 (guardia, organización hasta 1,
-  tutoría…). Ejemplo: 14 contratadas + 2 de más → A 16, B 1 h (bloques), C 4:20, D 5:50 = 27:10.
+  tutoría…). Ejemplo: 14 contratadas + 2 de más → A 16, B 1 h (bloques), C 4:20, D 7:50 = 29:10.
   En la web: fila «Lectivas de más» en la Calculadora, campo en la Consulta (`&mas=` en el enlace) y
   tercer elemento de cada centro en el enlace de negociación. En el Excel: fila 8 de Itinerancia.
 - Excel, pies de página: «Reparto de horas docentes · hoja · página / fichero», sin la ruta (el `&Z`

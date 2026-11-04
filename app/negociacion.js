@@ -225,13 +225,14 @@ export function revisar({ lectivas, resta, reparto, dias, desglose, extra }) {
 
   if (tot.faltaB > 0) avisos.push({ clave: "avFaltaB", datos: { x: tot.faltaB } });
 
-  // Parte exacta: la del contrato, más las lectivas de más de cada centro menos lo que restan.
-  const jornada0 = tot.jornada - tot.extra * 60 + (tot.horasB0 - tot.horasB) * 60;
+  // Parte exacta: la del contrato repartida por lectivas contratadas (las de más no cambian la
+  // jornada: lo que restan de B lo compensa la preparación).
+  const jornada0 = tot.jornada0;
   const exacta = [], dif = [];
   const li = lectivas.map((l, i) => l + (ex[i] || 0));
   for (let i = 0; i < n; i++) {
     const total = li[i] * 60 + reparto.b[i] * 60 + reparto.c[i] + reparto.d[i];
-    exacta[i] = (jornada0 * lectivas[i]) / tot.Lc + (ex[i] || 0) * 60 * (1 - resta);
+    exacta[i] = (jornada0 * lectivas[i]) / tot.Lc;
     dif[i] = Math.round(total - exacta[i]);
     if (Math.abs(dif[i]) > UMBRAL_AVISO) avisos.push({ clave: "avDesvio", datos: { centro: i, min: dif[i] } });
   }
