@@ -6,6 +6,11 @@ Registro de cambios de Itinerancias (web y Excel). La versión y la fecha salen 
 cambio. Al publicar, sube también app/version.js y la celda B30 de la Portada del Excel, y escribe
 la misma entrada en valenciano en CHANGELOG.va.md. -->
 
+## 1.0.1 — 4-11-2026
+
+### Excel
+- Propuesta para imprimir: los avisos largos de las comprobaciones (por ejemplo, «Aviso: quedan días sin centro») ya no salen cortados.
+
 ## 1.0.0 — 2-11-2026
 
 Primera versión publicada de la web y del Excel con la negociación entre centros.

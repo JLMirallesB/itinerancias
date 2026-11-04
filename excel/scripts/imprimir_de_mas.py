@@ -48,6 +48,8 @@ L += ['set number format of range "B8:E8" of ws to "0"',
 # comprobación de las de más, en la fila libre antes de «Comentario»
 f("A41", f"={NG}!A81")
 f("B41", f"={NG}!B81")
+L += ['set horizontal alignment of range "B33:B35" of ws to horizontal align left',
+      'set horizontal alignment of range "B40:B41" of ws to horizontal align left']  # textos largos sin recortar
 L += ["calculate"]
 if guardar:
     L.append("save wb")

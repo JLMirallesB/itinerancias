@@ -4,6 +4,11 @@ Registre de canvis d'Itineràncies (web i Excel). La versió i la data ixen tamb
 
 <!-- Traducció de CHANGELOG.md: mantín les mateixes entrades i el mateix format. -->
 
+## 1.0.1 — 4-11-2026
+
+### Excel
+- Proposta per a imprimir: els avisos llargs de les comprovacions (per exemple, «Aviso: quedan días sin centro») ja no ixen tallats.
+
 ## 1.0.0 — 2-11-2026
 
 Primera versió publicada de la web i de l'Excel amb la negociació entre centres.
