@@ -34,10 +34,14 @@ La web no tiene dependencias ni paso de compilación: GitHub Pages publica la ra
 
 Copyright (c) 2026 José Luis Miralles Bono ([jlmirall.es](https://jlmirall.es)). Diseñada con ayuda de Claude.
 
-Todo el repositorio (web, Excel, scripts y documentación) se publica bajo
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es); el texto legal
-completo está en `LICENSE`. En resumen: hay que citar al autor, no se permite el uso comercial y
-las obras derivadas se comparten con la misma licencia.
+Contacto: joseluismirallesbono@gmail.com · Más información: [Itinerancias en El pulpo en el vaso](https://elpulpoenelvaso.jlmirall.es/?p=1109)
+
+- **Código** (web, scripts y fórmulas del Excel): [GNU AGPL v3](LICENSE).
+- **Contenidos** (textos, guía, documentación y el Excel como documento): [CC BY-SA 4.0](LICENSE-CONTENIDOS).
+
+En resumen: se permite cualquier uso, también comercial, citando al autor, y lo que se derive se
+comparte con la misma licencia y con su código fuente disponible. Hasta la versión 1.0.2 (4-11-2026)
+todo el repositorio se publicaba con CC BY-NC-SA 4.0; las copias obtenidas antes conservan esa licencia.
 
 La herramienta se ofrece tal cual, sin garantías. No es una aplicación oficial de la Generalitat
 Valenciana: el reparto que propone hay que contrastarlo con la normativa vigente.

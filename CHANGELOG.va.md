@@ -4,6 +4,12 @@ Registre de canvis d'Itineràncies (web i Excel). La versió i la data ixen tamb
 
 <!-- Traducció de CHANGELOG.md: mantín les mateixes entrades i el mateix format. -->
 
+## 1.0.3 — 7-11-2026
+
+### Web i Excel
+- Nova llicència: AGPL v3 per al codi i CC BY-SA 4.0 per als continguts (abans CC BY-NC-SA 4.0). Es permet l'ús comercial; el que se'n derive es comparteix amb la mateixa llicència.
+- El peu enllaça a l'entrada del blog sobre el projecte i el correu de contacte passa a ser joseluismirallesbono@gmail.com.
+
 ## 1.0.2 — 4-11-2026
 
 ### Web i Excel

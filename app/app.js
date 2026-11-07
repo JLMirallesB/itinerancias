@@ -134,8 +134,8 @@ function pintar() {
     h("footer.pie.no-imprimir", {},
       h("p", {}, t("privacidad")),
       h("p", {}, t("pie"), " ", h("a", { href: ENLACES.repo, rel: "noopener" }, "GitHub"), "."),
-      h("p", {}, t("licencia"), " ", h("a", { href: ENLACES[S.idioma].licencia, rel: "noopener license" }, "CC BY-NC-SA 4.0"), "."),
-      h("p", {}, t("autoria"), " (", h("a", { href: ENLACES.web, rel: "noopener" }, "jlmirall.es"), "), ", t("conClaude")),
+      h("p", {}, t("licencia"), " ", t("licCodigo"), " ", h("a", { href: ENLACES.agpl, rel: "noopener license" }, "AGPL v3"), " · ", t("licContenidos"), " ", h("a", { href: ENLACES[S.idioma].licencia, rel: "noopener license" }, "CC BY-SA 4.0"), "."),
+      h("p", {}, t("autoria"), " (", h("a", { href: ENLACES.web, rel: "noopener" }, "jlmirall.es"), "), ", t("conClaude"), " ", h("a", { href: ENLACES.post, rel: "noopener" }, t("masInfo")), "."),
       h("p", {}, t("errores2"), " ", h("a", { href: `mailto:${ENLACES.correo()}` }, ENLACES.correo()),
         " · ", h("a", { href: ENLACES.kofi, rel: "noopener" }, t("kofi")))),
   );

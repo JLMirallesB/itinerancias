@@ -6,6 +6,12 @@ Registro de cambios de Itinerancias (web y Excel). La versión y la fecha salen 
 cambio. Al publicar, sube también app/version.js y la celda B30 de la Portada del Excel, y escribe
 la misma entrada en valenciano en CHANGELOG.va.md. -->
 
+## 1.0.3 — 7-11-2026
+
+### Web y Excel
+- Nueva licencia: AGPL v3 para el código y CC BY-SA 4.0 para los contenidos (antes CC BY-NC-SA 4.0). Se permite el uso comercial; lo que se derive se comparte con la misma licencia.
+- El pie enlaza a la entrada del blog sobre el proyecto y el correo de contacto pasa a ser joseluismirallesbono@gmail.com.
+
 ## 1.0.2 — 4-11-2026
 
 ### Web y Excel
