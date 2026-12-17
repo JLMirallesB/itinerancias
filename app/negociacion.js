@@ -7,6 +7,9 @@
 //   c  centros: [[nombre, lectivas contratadas, lectivas de más (opcional, 0-2)], …] (2 o 3)
 //   a  centro de adscripción (índice 0-2)
 //   r  resta por lectiva por encima de 18 (0-2)
+//   j  jornada (desde el 17-12-2026): id de un perfil de calculo.js («2026», «2027») o un perfil
+//      personalizado {lectivas, b, c, d, maxDeMas, restaMax}. Sin j, el enlace es de antes y la
+//      jornada es la de 37:30 («2026»); así conserva su huella.
 //   h  historial: entradas en orden
 //        {t:"p", q, f, m, b:[…], cm:[…], dm:[…], ds:[5]}  propuesta del centro q
 //        {t:"a", q, f, m}                                  el centro q acepta la última propuesta
@@ -16,7 +19,7 @@
 //           {o: [nombres de otras actividades], v: [[h por actividad] por centro]}, columnas
 //           COLS_ITIN de guia.js y luego las otras. Sin ac, el desglose es el de serie.
 
-import { totalesDocente, restaValida, LECTIVAS_COMPLETA, MAX_DE_MAS } from "./calculo.js";
+import { totalesDocente, restaValida, sanearJornada, PERFILES } from "./calculo.js";
 import { COLS_ITIN, MAX_OTRAS, MAX_NOMBRE, desgloseDeSerie } from "./guia.js";
 
 export const VERSION = 1;
@@ -33,18 +36,25 @@ const fechaValida = (f) => (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(f) ? f : "");
 export function sanear(e) {
   if (!e || typeof e !== "object") throw new Error("formato");
   if (e.v !== VERSION) throw new Error("version");
+  let jj;
+  if (e.j !== undefined) {
+    const p = sanearJornada(e.j);
+    if (!p) throw new Error("jornada");
+    jj = p.id === "propia" ? { lectivas: p.lectivas, b: p.b, c: p.c, d: p.d, maxDeMas: p.maxDeMas, restaMax: p.restaMax } : p.id;
+  }
+  const J = jornadaDe({ j: jj });
   if (!Array.isArray(e.c) || e.c.length < 2 || e.c.length > 3) throw new Error("centros");
   const c = e.c.map((x) => {
     if (!Array.isArray(x)) throw new Error("centros");
-    const l = entero(x[1], 1, LECTIVAS_COMPLETA);
-    const m = x[2] === undefined ? 0 : entero(x[2], 0, MAX_DE_MAS);
+    const l = entero(x[1], 1, J.lectivas);
+    const m = x[2] === undefined ? 0 : entero(x[2], 0, J.maxDeMas);
     if (l === null || m === null) throw new Error("lectivas");
     return m ? [texto(x[0], MAX_TEXTO), l, m] : [texto(x[0], MAX_TEXTO), l];
   });
   const n = c.length;
   const lect = c.map((x) => x[1]);
-  const r = restaValida(e.r);
-  const tot = totalesDocente(lect, r, c.map((x) => x[2] || 0));
+  const r = restaValida(e.r, J);
+  const tot = totalesDocente(lect, r, c.map((x) => x[2] || 0), J);
   if (!tot) throw new Error("lectivas");
   const a = entero(e.a, 0, n - 1);
   if (a === null) throw new Error("adscripcion");
@@ -66,8 +76,14 @@ export function sanear(e) {
     return ac ? { ...p, ac } : p;
   });
   if (h[0].t !== "p") throw new Error("historial");
-  return { v: VERSION, d: texto(e.d, MAX_TEXTO), c, a, r, h };
+  const out = { v: VERSION, d: texto(e.d, MAX_TEXTO), c, a, r };
+  if (jj !== undefined) out.j = jj;
+  out.h = h;
+  return out;
 }
+
+/** Perfil de jornada de un estado (los enlaces sin jornada son de 37:30). */
+export const jornadaDe = (estado) => sanearJornada(estado.j ?? "2026") || PERFILES[2026];
 
 /** Desglose de B: null si no hay; lanza «reparto» si está mal formado. No comprueba sumas (revisar). */
 function sanearDesglose(ac, n) {
@@ -148,6 +164,7 @@ export async function huella(estado) {
   const p = propuestaVigente(estado);
   const datos = [estado.d, estado.c, estado.a, estado.r, p.b, p.cm, p.dm, p.ds];
   if (p.ac) datos.push(p.ac); // los enlaces sin desglose propio conservan su huella
+  if (estado.j !== undefined) datos.push({ j: estado.j }); // ni los de antes de los perfiles de jornada
   const contenido = JSON.stringify(datos);
   const dig = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(contenido)));
   let bits = 0, acc = 0, out = "";
@@ -188,8 +205,8 @@ const entrada = ({ autor, reparto, dias, comentario, desglose }) => {
   return ac ? { ...x, ac } : x;
 };
 
-export function nuevoEstado({ docente, centros, adscripcion, resta, ...resto }) {
-  return sanear({ v: VERSION, d: docente, c: centros, a: adscripcion, r: resta, h: [entrada(resto)] });
+export function nuevoEstado({ docente, centros, adscripcion, resta, jornada, ...resto }) {
+  return sanear({ v: VERSION, d: docente, c: centros, a: adscripcion, r: resta, j: jornada, h: [entrada(resto)] });
 }
 
 export const conPropuesta = (estado, datos) => sanear({ ...estado, h: [...estado.h, entrada(datos)] });
@@ -202,10 +219,10 @@ export const conAceptacion = (estado, { autor, comentario }) =>
  * Errores (impiden crear el enlace) y avisos (se muestran pero se permite seguir) de un reparto.
  * Cada elemento es {clave, datos} para que la interfaz lo traduzca.
  */
-export function revisar({ lectivas, resta, reparto, dias, desglose, extra }) {
+export function revisar({ lectivas, resta, reparto, dias, desglose, extra, jornada = PERFILES[2026] }) {
   const errores = [], avisos = [];
   const ex = extra || lectivas.map(() => 0);
-  const tot = totalesDocente(lectivas, resta, ex);
+  const tot = totalesDocente(lectivas, resta, ex, jornada);
   if (!tot) return { errores: [{ clave: "errLectivas" }], avisos, tot: null };
   const n = lectivas.length;
   const suma = (v) => v.reduce((a, b) => a + b, 0);
@@ -224,6 +241,7 @@ export function revisar({ lectivas, resta, reparto, dias, desglose, extra }) {
   }
 
   if (tot.faltaB > 0) avisos.push({ clave: "avFaltaB", datos: { x: tot.faltaB } });
+  if (tot.cDeD > 0) avisos.push({ clave: "avCDeD", datos: { x: tot.cDeD } });
 
   // Parte exacta: la del contrato repartida por lectivas contratadas (las de más no cambian la
   // jornada: lo que restan de B lo compensa la preparación).
@@ -246,7 +264,7 @@ export function revisar({ lectivas, resta, reparto, dias, desglose, extra }) {
       else if (li[i] < 2 * diasDe[i]) avisos.push({ clave: "avPocasLectivas", datos: { centro: i, dias: diasDe[i], lectivas: li[i] } });
       else if (li[i] > 5 * diasDe[i]) avisos.push({ clave: "avMuchasLectivas", datos: { centro: i, dias: diasDe[i], lectivas: li[i] } });
     }
-    if (tot.L >= LECTIVAS_COMPLETA && dias.some((x) => x < 0)) avisos.push({ clave: "avCincoDias" });
+    if (tot.L >= jornada.lectivas && dias.some((x) => x < 0)) avisos.push({ clave: "avCincoDias" });
   } else {
     avisos.push({ clave: "avDiasVacios" });
   }

@@ -30,6 +30,27 @@ const S = {
 if (!["es", "va"].includes(S.idioma)) S.idioma = "es";
 S.guia = (() => { try { return G.sanearGuia(JSON.parse(leer("guia") || "null")); } catch { return G.vacia(); } })();
 const guardarGuia = () => guardar("guia", JSON.stringify(S.guia));
+
+// Jornada completa (perfil): la de serie (2026: 37:30; 2027: 35 h) o una personalizada, guardada en el
+// navegador. Todo el cálculo de las pestañas sale de J(); una negociación usa la de su enlace.
+S.jornadaId = ["2026", "2027", "propia"].includes(leer("jornada")) ? leer("jornada") : K.POR_DEFECTO;
+S.propia = (() => { try { return K.sanearJornada(JSON.parse(leer("jornadaPropia") || "null")); } catch { return null; } })()
+  || { ...K.PERFILES[K.POR_DEFECTO], id: "propia" };
+const J = () => (S.jornadaId === "propia" ? S.propia : K.PERFILES[S.jornadaId]);
+/** Lo que se guarda en un enlace: el id del perfil o los números del personalizado. */
+const jornadaParaEnlace = (j) => (j.id === "propia" ? { lectivas: j.lectivas, b: j.b, c: j.c, d: j.d, maxDeMas: j.maxDeMas, restaMax: j.restaMax } : j.id);
+const nombreJornada = (j) => (j.id === "propia" ? t("jPropiaCorta", { x: K.hm(K.jornadaMin(j)) }) : t(`jornada${j.id}`));
+function ponerJornada(id) {
+  S.jornadaId = id;
+  S.calc.resta = K.restaValida(S.calc.resta, J());
+  S.calc.extra = S.calc.extra.map((x) => Math.min(x, J().maxDeMas));
+  S.consulta.extra = Math.min(S.consulta.extra, J().maxDeMas);
+  if (S.consulta.L > J().lectivas) S.consulta.L = J().lectivas;
+}
+ponerJornada(S.jornadaId);
+/** Selector de la resta por lectiva de más (de la máxima de la jornada a 0). */
+const selResta = (valor, alCambiar, j = J()) => campo(t("resta", { l: j.lectivas }),
+  select([...Array(j.restaMax + 1).keys()].reverse().map((r) => [r, t("restaN", { n: r })]), valor, (v) => alCambiar(Number(v))), t("restaAyuda"));
 S.tema = ["auto", "claro", "oscuro"].includes(leer("tema")) ? leer("tema") : "auto";
 const aplicarTema = () => {
   if (S.tema === "auto") document.documentElement.removeAttribute("data-tema");
@@ -109,6 +130,9 @@ function pintar() {
             h("a", { href: "#novedades", onclick: (e) => { e.preventDefault(); S.tab = "cambios"; pintar(); window.scrollTo(0, 0); } }, t("novedades")))),
         h("p.sub", {}, t("subtitulo"))),
       h("div.ajustes.no-imprimir", {},
+        h("label.jornada", { title: t("jornadaAyuda") }, h("span", {}, t("jornada")),
+          select(["2027", "2026", "propia"].map((id) => [id, id === "propia" ? t("jornadaPropia") : t(`jornada${id}`)]), S.jornadaId,
+            (v) => { ponerJornada(v); guardar("jornada", v); pintar(); })),
         h("a.boton-descarga", { href: "excel/reparto-horas-docentes.xlsx", download: "reparto-horas-docentes.xlsx", title: t("descargarAyuda") }, t("descargar")),
         h("div.idiomas", { role: "group", "aria-label": t("tema") },
           ["auto", "claro", "oscuro"].map((m) => h("button.idioma", {
@@ -126,11 +150,12 @@ function pintar() {
         h("button.pestana", {
           type: "button", role: "tab", "aria-selected": String(S.tab === id),
           onclick: () => {
-            if (id !== "consulta" && location.hash.startsWith("#consulta")) history.replaceState(null, "", location.pathname + location.search);
+            if ((id !== "consulta" && location.hash.startsWith("#consulta")) || location.hash.startsWith("#guia")) history.replaceState(null, "", location.pathname + location.search);
             S.tab = id; pintar(); window.scrollTo(0, 0);
           },
         }, t(k)))),
-    h("main", {}, { tablas: vistaTablas, consulta: vistaConsulta, calc: vistaCalc, neg: vistaNeg, norma: vistaNorma, cambios: vistaCambios }[S.tab]()),
+    ...(S.jornadaId === "propia" && S.tab !== "neg" && S.tab !== "guia" ? [editorJornada()] : []),
+    h("main", {}, { tablas: vistaTablas, consulta: vistaConsulta, calc: vistaCalc, neg: vistaNeg, norma: vistaNorma, cambios: vistaCambios, guia: vistaGuia }[S.tab]()),
     h("footer.pie.no-imprimir", {},
       h("p", {}, t("privacidad")),
       h("p", {}, t("pie"), " ", h("a", { href: ENLACES.repo, rel: "noopener" }, "GitHub"), "."),
@@ -139,6 +164,44 @@ function pintar() {
       h("p", {}, t("errores2"), " ", h("a", { href: `mailto:${ENLACES.correo()}` }, ENLACES.correo()),
         " · ", h("a", { href: ENLACES.kofi, rel: "noopener" }, t("kofi")))),
   );
+}
+
+// ------------------------------------------------------------------ jornada personalizada
+function editorJornada() {
+  const j = { ...S.propia };
+  const total = h("p.ayuda");
+  const aviso = h("p.txt-aviso");
+  const pintarTotal = () => {
+    total.textContent = t("jTotal", { t: K.hm(K.jornadaMin(S.propia)), ab: K.hm((S.propia.lectivas + S.propia.b) * 60) });
+  };
+  const cambiar = (k, v) => {
+    const nueva = K.sanearJornada({ ...j, [k]: v });
+    if (!nueva) { aviso.textContent = t("jInvalida"); return; }
+    aviso.textContent = "";
+    j[k] = v;
+    S.propia = { ...nueva, id: "propia" };
+    guardar("jornadaPropia", JSON.stringify(jornadaParaEnlace(S.propia)));
+    ponerJornada("propia");
+    pintar();
+  };
+  const [lmin, lmax] = K.LIMITES.lectivas, [bmin, bmax] = K.LIMITES.b, [mmin, mmax] = K.LIMITES.maxDeMas;
+  const num = (k, min, max) => h("input.num", {
+    type: "number", min, max, step: 1, inputmode: "numeric", value: j[k],
+    onchange: (e) => cambiar(k, e.target.value === "" ? NaN : Number(e.target.value)),
+  });
+  const hmIn = (k) => h("input.num.hm", {
+    type: "text", inputmode: "numeric", size: 6, value: K.hm(j[k]),
+    onchange: (e) => { const m = K.leerHM(e.target.value); cambiar(k, m === null ? NaN : m); },
+  });
+  pintarTotal();
+  return h("div.tarjeta.no-imprimir", {},
+    h("h2", {}, t("jPropiaTitulo")), h("p.ayuda", {}, t("jPropiaAyuda")),
+    h("div.opciones", {},
+      campo(t("jLectivas"), num("lectivas", lmin, lmax)), campo(t("jB"), num("b", bmin, bmax)),
+      campo(t("jC"), hmIn("c")), campo(t("jD"), hmIn("d")),
+      campo(t("jMaxDeMas"), num("maxDeMas", mmin, mmax)),
+      campo(t("jRestaMax"), select([2, 1, 0].map((r) => [r, t("restaN", { n: r })]), j.restaMax, (v) => cambiar("restaMax", Number(v))))),
+    total, aviso);
 }
 
 // ------------------------------------------------------------------ calculadora
@@ -159,13 +222,13 @@ function vistaCalc() {
         })))),
       h("tr", {}, h("th", { scope: "row" }, t("lectivasCentro")), [0, 1, 2].map((i) => h("td", {},
         h("input.num", {
-          type: "number", min: 0, max: 20, step: 1, inputmode: "numeric", value: c.lectivas[i] || "",
+          type: "number", min: 0, max: J().lectivas, step: 1, inputmode: "numeric", value: c.lectivas[i] || "",
           placeholder: "0", "aria-label": `${t("lectivasCentro")} ${i + 1}`,
           oninput: (e) => { c.lectivas[i] = e.target.value === "" ? 0 : Number(e.target.value); repintar(); },
         })))),
-      h("tr", {}, h("th", { scope: "row" }, t("deMas"), h("small.ayuda", {}, t("deMasCorta"))), [0, 1, 2].map((i) => h("td", {},
+      h("tr", {}, h("th", { scope: "row" }, t("deMas"), h("small.ayuda", {}, t("deMasCorta", { m: J().maxDeMas }))), [0, 1, 2].map((i) => h("td", {},
         h("input.num", {
-          type: "number", min: 0, max: K.MAX_DE_MAS, step: 1, inputmode: "numeric", value: c.extra[i] || "",
+          type: "number", min: 0, max: J().maxDeMas, step: 1, inputmode: "numeric", value: c.extra[i] || "",
           placeholder: "0", "aria-label": `${t("deMas")} ${i + 1}`,
           oninput: (e) => { c.extra[i] = e.target.value === "" ? 0 : Number(e.target.value); repintar(); },
         }))))));
@@ -181,7 +244,7 @@ function vistaCalc() {
   const opciones = h("div.opciones", {},
     campo(t("adscripcion"), selAdscripcion, t("adscripcionAyuda")),
     campo(t("criterio"), select([0, 1, 2, 3].map((i) => [i, t(`crit${i}`)]), c.criterio, (v) => { c.criterio = Number(v); descCriterio.textContent = t(`critDesc${c.criterio}`); repintar(); }), descCriterio),
-    campo(t("resta"), select([2, 1, 0].map((r) => [r, t("restaN", { n: r })]), c.resta, (v) => { c.resta = Number(v); repintar(); }), t("restaAyuda")));
+    selResta(c.resta, (v) => { c.resta = v; repintar(); }));
 
   repintar();
   return h("section", {},
@@ -192,8 +255,8 @@ function vistaCalc() {
 
 function resultadoCalc() {
   const c = S.calc;
-  const r = K.itinerancia(c.lectivas, c.criterio, c.adscripcion + 1, c.resta, c.extra);
-  if (!r) return h("div.tarjeta", {}, h("div.mensajes.error", { role: "alert" }, t("errLectivas")));
+  const r = K.itinerancia(c.lectivas, c.criterio, c.adscripcion + 1, c.resta, c.extra, J());
+  if (!r) return h("div.tarjeta", {}, h("div.mensajes.error", { role: "alert" }, t("errLectivas", { l: J().lectivas, m: J().maxDeMas })));
   const usados = r.centros.map((x, i) => (x ? i : -1)).filter((i) => i >= 0);
 
   const resumen = h("dl.resumen", {},
@@ -230,8 +293,9 @@ function resultadoCalc() {
     h("ul", {}, h("li", {}, t("deMasExplica", { e: r.extra, x: r.extra * c.resta, r: c.resta })),
       r.faltaB ? h("li", {}, t("avFaltaB", { x: r.faltaB })) : null,
       r.centros.some((x, i) => x && x.restado > x.extra * c.resta) ? h("li", {}, t("deMasOtroCentro")) : null)) : null;
+  const avisoCDeD = r.cDeD ? h("div.mensajes.aviso", { role: "status" }, h("ul", {}, h("li", {}, t("avCDeD", { x: r.cDeD })))) : null;
   return h("div", {},
-    h("div.tarjeta", {}, h("h2", {}, t("resumen")), resumen, avisoExtra),
+    h("div.tarjeta", {}, h("h2", {}, t("resumen")), resumen, avisoExtra, avisoCDeD),
     h("div.tarjeta", {}, h("h2", {}, t("reparto")), h("div.desplazable", {}, tabla),
       h("div.acciones", {}, h("button.primario", { type: "button", onclick: () => empezarNegociacion(r) }, t("negociarEste"), " →"))));
 }
@@ -239,10 +303,11 @@ function resultadoCalc() {
 // ------------------------------------------------------------------ tablas
 function vistaTablas() {
   const resta = S.calc.resta;
+  const j = J();
   const filas = [];
-  for (let L = 20; L >= 2; L--) filas.push(K.fila(L, resta));
-  const marca = (f) => (f.L === K.LECTIVAS_COMPLETA ? "sombreada fuerte" : f.L > K.LECTIVAS_COMPLETA ? "tenue" : "");
-  const pct = (L) => (Math.min(L, 18) / 18 * 100).toFixed(2).replace(".", ",");
+  for (let L = K.maxLectivas(j); L >= 2; L--) filas.push(K.fila(L, resta, 0, j));
+  const marca = (f) => (f.L === j.lectivas ? "sombreada fuerte" : f.L > j.lectivas ? "tenue" : "");
+  const pct = (L) => (Math.min(L, j.lectivas) / j.lectivas * 100).toFixed(2).replace(".", ",");
 
   const cab = (...cols) => h("thead", {}, h("tr", {}, cols.map((x) => h("th", { scope: "col" }, x))));
   const t1 = h("table.reparto.numerica", {}, cab(t("lectivas"), t("Bc"), t("Cc"), t("Dc"), t("totalAB"), t("total"), t("porcentaje")),
@@ -254,7 +319,7 @@ function vistaTablas() {
   const cajaT2 = h("div.desplazable");
   const construirT2 = () => {
     const cols = columnasDesglose(G.COLS_CENTRO, S.guia.centro.o);
-    const propia = filas.some((f) => G.filaCentro(S.guia, f.L, resta).propia);
+    const propia = filas.some((f) => G.filaCentro(S.guia, f.L, resta, j).propia);
     cajaT2.replaceChildren(h("table.reparto.numerica", {},
       h("thead", {},
         h("tr.grupo", {}, h("th"), h("th.grupo-act", { scope: "colgroup", colspan: cols.length }, t("desgloseB"), " ", etiquetaPropuesta(propia ? "guiaPropia" : "propuesta")), h("th", { colspan: 5 })),
@@ -262,22 +327,22 @@ function vistaTablas() {
           .map((x) => h("th", { scope: "col" }, x)))),
       h("tbody", {}, filas.map((f) => h("tr", { class: marca(f) },
         h("th", { scope: "row" }, f.L),
-        G.filaCentro(S.guia, f.L, resta).v.map((x) => h("td", {}, x || "·")),
+        G.filaCentro(S.guia, f.L, resta, j).v.map((x) => h("td", {}, x || "·")),
         h("td.fuerte", {}, `${f.horasB}:00`), h("td", {}, K.hm(f.b)), h("td", {}, signo(f.horasB * 60 - f.b)),
-        h("td", {}, K.hm(f.cAjustado)), h("td", {}, K.hm(f.d)))))));
+        h("td", {}, K.hm(f.cAjustado)), h("td", { title: f.cDeD ? t("avCDeD", { x: f.cDeD }) : null, class: f.cDeD ? "txt-aviso" : "" }, K.hm(f.dBloques)))))));
   };
   construirT2();
 
   // Guía editable: un centro (por lectivas) e itinerante (por horas B en cada centro).
   const guiaCentro = editorGuia("centro", G.COLS_CENTRO,
-    filas.map((f) => ({ clave: f.L, etiqueta: f.L, horasB: f.horasB, serie: G.serieCentro(f.L, resta), clase: marca(f) })), construirT2);
+    filas.map((f) => ({ clave: f.L, etiqueta: f.L, horasB: f.horasB, serie: G.serieCentro(f.L, resta, j), clase: marca(f) })), construirT2);
   const guiaItin = editorGuia("itin", G.COLS_ITIN,
     [...Array(G.MAX_HB + 1).keys()].map((n) => ({ clave: n, etiqueta: n, horasB: n, serie: G.serieItin(n) })), () => {});
 
   const sel = S.tablaL;
   const t3 = h("table.reparto.numerica", {}, cab(t("lectivas"), t("abProp"), t("abBloques"), t("difMin"), t("totProp"), t("totBloques"), t("difMin"), ""),
     h("tbody", {}, filas.map((f) => {
-      const totB = f.totalABBloques + f.cAjustado + f.d;
+      const totB = f.totalABBloques + f.cAjustado + f.dBloques;
       const d2 = totB - f.total;
       return h("tr", { class: f.L === sel ? "elegida" : marca(f) },
         h("th", { scope: "row" }, f.L), h("td", {}, K.hm(f.totalAB)), h("td", {}, K.hm(f.totalABBloques)),
@@ -294,11 +359,27 @@ function vistaTablas() {
   h("summary", {}, h("h2", {}, titulo), h("p.formula", {}, formula)),
   h("div.cuerpo", {}, ...cuerpo));
 
+  // Guía para imprimir: la de la jornada elegida (con la resta y la guía de desglose de este
+  // navegador) o uno de los PDF ya hechos de las jornadas oficiales (guias/, con la guía de serie).
+  const pdfSel = h("select", { "aria-label": t("guiaPdf") }, GUIAS.map((id) => h("option", { value: id, selected: id === S.jornadaId }, t(`jornada${id}`))));
+  const descargaPdf = h("a.boton-descarga", { download: "" }, t("guiaDescargar"));
+  const ponerPdf = () => { descargaPdf.href = `guias/guia-jornada-${pdfSel.value}-${S.idioma}.pdf`; };
+  pdfSel.addEventListener("change", ponerPdf);
+  ponerPdf();
+  const tarjetaGuia = h("div.tarjeta.no-imprimir", {},
+    h("h2", {}, t("guiaTitulo")), h("p.ayuda", {}, t("guiaIntro")),
+    h("div.opciones", {},
+      campo(t("guiaImprimir"), h("div", {}, h("button.secundario", { type: "button", onclick: () => { location.hash = hashGuia(); } }, t("guiaVer"))),
+        t("guiaImprimirAyuda", { x: nombreJornada(j) })),
+      campo(t("guiaPdf"), h("div.fila-enlace", {}, pdfSel, descargaPdf), t("guiaPdfAyuda"))));
+
   return h("section", {},
+    tarjetaGuia,
     h("div.tarjeta", {},
-      h("div.opciones", {}, campo(t("resta"), select([2, 1, 0].map((r) => [r, t("restaN", { n: r })]), resta, (v) => { S.calc.resta = Number(v); pintar(); }), t("restaAyuda")))),
-    plegable("prop", t("tProporcional"), t("fProporcional", { r: resta }), h("p.ayuda", {}, t("tProporcionalAyuda")), h("div.desplazable", {}, t1)),
-    plegable("bloques", t("tBloques"), t("fBloques"), h("p.ayuda", {}, t("tBloquesAyuda")), h("p.ayuda", {}, t("notaPropuesta")), cajaT2),
+      h("div.opciones", {}, selResta(resta, (v) => { S.calc.resta = v; pintar(); }))),
+    plegable("prop", t("tProporcional"), t("fProporcional", { r: resta, b: j.b, c: K.hm(j.c), j: K.hm(K.jornadaMin(j)), l: j.lectivas }),
+      h("p.ayuda", {}, t("tProporcionalAyuda", { l: j.lectivas, j: K.hm(K.jornadaMin(j)) })), h("div.desplazable", {}, t1)),
+    plegable("bloques", t("tBloques"), t("fBloques", { b: j.b, l: j.lectivas }), h("p.ayuda", {}, t("tBloquesAyuda")), h("p.ayuda", {}, t("notaPropuesta")), cajaT2),
     plegable("comp", t("tComparativa"), t("fComparativa"),
       h("div.opciones", {}, campo(t("elige"), select(filas.map((f) => [f.L, f.L]), sel, (v) => { S.tablaL = Number(v); pintar(); }))),
       h("div.desplazable", {}, t3)),
@@ -359,20 +440,31 @@ function editorGuia(parte, base, filas, alCambiar) {
 }
 
 // ------------------------------------------------------------------ consulta (un solo centro)
-// Enlace fijo a una consulta: #consulta?l=14&ver=bloques&resta=2
-const hashConsulta = () => `#consulta?l=${S.consulta.L}${S.consulta.extra ? `&mas=${S.consulta.extra}` : ""}&ver=${S.consulta.modo === "bloques" ? "bloques" : "proporcional"}&resta=${S.calc.resta}`;
+// Enlace fijo a una consulta: #consulta?l=14&ver=bloques&resta=2&j=2027. j: id del perfil o
+// «lectivas.b.c.d.maxDeMas.restaMax» (c y d en minutos) si es personalizada; sin j, 37:30 (enlaces de antes).
+/** La jornada de un enlace pasa a ser la de la página (sin guardarla en el navegador). */
+function ponerJornadaDeHash(jh) {
+  if (K.PERFILES[jh]) { ponerJornada(jh); return; }
+  const [lectivas, b, c, d, maxDeMas, restaMax] = String(jh).split(".").map(Number);
+  const x = K.sanearJornada({ lectivas, b, c, d, maxDeMas, restaMax });
+  if (x) { S.propia = { ...x, id: "propia" }; ponerJornada("propia"); }
+}
+const jornadaHash = (j) => (j.id === "propia" ? [j.lectivas, j.b, j.c, j.d, j.maxDeMas, j.restaMax].join(".") : j.id);
+const hashConsulta = () => `#consulta?l=${S.consulta.L}${S.consulta.extra ? `&mas=${S.consulta.extra}` : ""}&ver=${S.consulta.modo === "bloques" ? "bloques" : "proporcional"}&resta=${S.calc.resta}&j=${jornadaHash(J())}`;
 function leerHashConsulta() {
   const m = /^#consulta(?:\?(.*))?$/.exec(location.hash);
   if (!m) return false;
   const p = new URLSearchParams(m[1] || "");
+  ponerJornadaDeHash(p.get("j") || "2026");
+  const j = J();
   const L = Number(p.get("l"));
   const mas = Number(p.get("mas") || 0);
-  if (Number.isInteger(L) && L >= 2 && L <= K.MAX_LECTIVAS) { // 19 y 20 = 18 + 1 o 2 de más
-    S.consulta.L = Math.min(L, K.LECTIVAS_COMPLETA);
-    S.consulta.extra = Math.min(K.MAX_DE_MAS, Math.max(0, L - K.LECTIVAS_COMPLETA) + (Number.isInteger(mas) && mas > 0 ? mas : 0));
+  if (Number.isInteger(L) && L >= 2 && L <= K.maxLectivas(j)) { // 19 y 20 = 18 + 1 o 2 de más
+    S.consulta.L = Math.min(L, j.lectivas);
+    S.consulta.extra = Math.min(j.maxDeMas, Math.max(0, L - j.lectivas) + (Number.isInteger(mas) && mas > 0 ? mas : 0));
   }
   if (p.get("ver")) S.consulta.modo = p.get("ver") === "bloques" ? "bloques" : "prop";
-  if (p.has("resta")) S.calc.resta = K.restaValida(Number(p.get("resta")));
+  if (p.has("resta")) S.calc.resta = K.restaValida(Number(p.get("resta")), j);
   S.tab = "consulta";
   return true;
 }
@@ -392,7 +484,7 @@ function vistaConsulta() {
   const repintar = () => {
     resultado.replaceChildren(resultadoConsulta());
     // la dirección de la página es siempre el enlace a esta consulta
-    if (Number.isInteger(q.L) && q.L >= 2 && q.L <= K.LECTIVAS_COMPLETA) {
+    if (Number.isInteger(q.L) && q.L >= 2 && q.L <= J().lectivas) {
       history.replaceState(null, "", hashConsulta());
       enlace.value = location.href;
     }
@@ -412,12 +504,12 @@ function vistaConsulta() {
       h("h2", {}, t("consultaTitulo")), h("p.ayuda", {}, t("consultaAyuda")),
       h("div.opciones", {},
         campo(t("lectivasContratadas"), h("input.num.grande", {
-          type: "number", min: 2, max: K.LECTIVAS_COMPLETA, step: 1, inputmode: "numeric", value: q.L,
+          type: "number", min: 2, max: J().lectivas, step: 1, inputmode: "numeric", value: q.L,
           oninput: (e) => { q.L = e.target.value === "" ? 0 : Number(e.target.value); repintar(); },
         })),
-        campo(t("deMas"), select([0, 1, 2].map((n) => [n, n ? t("deMasN", { n }) : t("ninguna")]), q.extra, (v) => { q.extra = Number(v); repintar(); }), t("deMasAyuda")),
+        campo(t("deMas"), select([...Array(J().maxDeMas + 1).keys()].map((n) => [n, n ? t("deMasN", { n }) : t("ninguna")]), q.extra, (v) => { q.extra = Number(v); repintar(); }), t("deMasAyuda", { m: J().maxDeMas })),
         campo(t("verComo"), modos),
-        campo(t("resta"), select([2, 1, 0].map((r) => [r, t("restaN", { n: r })]), S.calc.resta, (v) => { S.calc.resta = Number(v); repintar(); }), t("restaAyuda"))),
+        selResta(S.calc.resta, (v) => { S.calc.resta = v; repintar(); })),
       h("div.enlace-consulta.no-imprimir", {},
         h("span.etiqueta", {}, t("enlaceConsulta")),
         h("div.fila-enlace", {}, enlace, copiar),
@@ -427,22 +519,24 @@ function vistaConsulta() {
 
 function resultadoConsulta() {
   const { L, modo, extra } = S.consulta;
-  if (!Number.isInteger(L) || L < 2 || L > K.LECTIVAS_COMPLETA) {
-    return h("div.tarjeta", {}, h("div.mensajes.error", { role: "alert" }, t("errLectivas")));
+  const j = J();
+  if (!Number.isInteger(L) || L < 2 || L > j.lectivas) {
+    return h("div.tarjeta", {}, h("div.mensajes.error", { role: "alert" }, t("errLectivas", { l: j.lectivas, m: j.maxDeMas })));
   }
-  const f = K.fila(L, S.calc.resta, extra);
+  const f = K.fila(L, S.calc.resta, extra, j);
   const bloques = modo === "bloques";
   // con lectivas de más, el desglose sale de la propuesta de serie (la guía es por lectivas contratadas)
   const fg = extra ? { v: [...G.COLS_CENTRO.map((k) => f.actividades[k]), ...S.guia.centro.o.map(() => 0)], propia: false }
-    : G.filaCentro(S.guia, L, S.calc.resta);
+    : G.filaCentro(S.guia, L, S.calc.resta, j);
   const li = f.li;
   const b = bloques ? f.horasB * 60 : f.b;
   const c = bloques ? f.cAjustado : f.c;
-  const total = li * 60 + b + c + f.d;
-  const pct = (Math.min(L, 18) / 18 * 100).toFixed(2).replace(".", ",").replace(/,00$/, "");
+  const d = bloques ? f.dBloques : f.d;
+  const total = li * 60 + b + c + d;
+  const pct = (Math.min(L, j.lectivas) / j.lectivas * 100).toFixed(2).replace(".", ",").replace(/,00$/, "");
 
   const resumen = h("dl.resumen", {},
-    [["A", `${li}:00`], ["B", K.hm(b)], ["C", K.hm(c)], ["D", K.hm(f.d)], ["totalAB", K.hm(li * 60 + b)], ["jornadaTotal", K.hm(total)]]
+    [["A", `${li}:00`], ["B", K.hm(b)], ["C", K.hm(c)], ["D", K.hm(d)], ["totalAB", K.hm(li * 60 + b)], ["jornadaTotal", K.hm(total)]]
       .map(([k, v]) => h("div", { class: k === "jornadaTotal" ? "destacado" : "" }, h("dt", {}, t(k)), h("dd", {}, v))));
 
   const filaT = (etq, v, clase = "") => h("tr", { class: clase }, h("th", { scope: "row" }, etq), h("td", {}, v));
@@ -455,7 +549,7 @@ function resultadoConsulta() {
       bloques ? columnasDesglose(G.COLS_CENTRO, S.guia.centro.o).map((etq, j) =>
         filaT(etq, fg.v[j] ? `${fg.v[j]}:00` : "·", "sub")) : null,
       filaT(t("C"), K.hm(c), "fuerte"),
-      filaT(t("D"), K.hm(f.d), "fuerte"),
+      filaT(t("D"), K.hm(d), "fuerte"),
       filaT(t("totalAB"), K.hm(li * 60 + b)),
       filaT(t("total"), K.hm(total), "fuerte sombreada")));
 
@@ -471,6 +565,7 @@ function resultadoConsulta() {
   } else if (f.b % 60) {
     notas.push(t("consultaProp", { h: f.horasB }));
   }
+  if (bloques && f.cDeD) notas.push(t("avCDeD", { x: f.cDeD }));
   if (bloques) notas.push(t("notaPropuesta"));
   notas.push(t("consultaItin"));
 
@@ -478,6 +573,78 @@ function resultadoConsulta() {
     h("div.tarjeta", {}, h("h2", {}, t(bloques ? "tBloques" : "tProporcional")), resumen,
       h("div.desplazable.separado", {}, tabla)),
     h("div.tarjeta.notas", {}, h("h2", {}, t("notas")), h("ul", {}, notas.map((n) => h("li", {}, n)))));
+}
+
+// ------------------------------------------------------------------ guía para imprimir
+// Jornadas con PDF ya hecho en guias/ (guias/generar.py), de la más reciente a la más antigua.
+const GUIAS = ["2027", "2026"];
+// #guia?j=2027&resta=2[&lang=va][&serie=1]: serie = con la guía de desglose de serie (los PDF de guias/).
+const hashGuia = () => `#guia?j=${jornadaHash(J())}&resta=${S.calc.resta}`;
+function leerHashGuia() {
+  const m = /^#guia(?:\?(.*))?$/.exec(location.hash);
+  if (!m) return false;
+  const p = new URLSearchParams(m[1] || "");
+  ponerJornadaDeHash(p.get("j") || K.POR_DEFECTO);
+  if (p.has("resta")) S.calc.resta = K.restaValida(Number(p.get("resta")), J());
+  if (["es", "va"].includes(p.get("lang"))) S.idioma = p.get("lang");
+  S.guiaSerie = p.get("serie") === "1";
+  S.tab = "guia";
+  return true;
+}
+
+function vistaGuia() {
+  const j = J();
+  const resta = S.calc.resta;
+  const guia = S.guiaSerie ? G.vacia() : S.guia;
+  const filas = [];
+  for (let L = K.maxLectivas(j); L >= 2; L--) filas.push(K.fila(L, resta, 0, j));
+  const marca = (f) => (f.L === j.lectivas ? "sombreada fuerte" : f.L > j.lectivas ? "tenue" : "");
+  const pct = (L) => (Math.min(L, j.lectivas) / j.lectivas * 100).toFixed(2).replace(".", ",");
+  const cab = (...cols) => h("thead", {}, h("tr", {}, cols.map((x) => h("th", { scope: "col" }, x))));
+  const total = K.hm(K.jornadaMin(j));
+
+  const t1 = h("table.reparto.numerica.guia", {}, cab(t("lectivas"), t("Bc"), t("Cc"), t("Dc"), t("totalAB"), t("total"), t("porcentaje")),
+    h("tbody", {}, filas.map((f) => h("tr", { class: marca(f) },
+      h("th", { scope: "row" }, f.L), h("td", {}, K.hm(f.b)), h("td", {}, K.hm(f.c)), h("td", {}, K.hm(f.d)),
+      h("td", {}, K.hm(f.totalAB)), h("td", {}, K.hm(f.total)), h("td", {}, pct(f.L))))));
+
+  const cols = columnasDesglose(G.COLS_CENTRO, guia.centro.o);
+  const propia = filas.some((f) => G.filaCentro(guia, f.L, resta, j).propia);
+  const t2 = h("table.reparto.numerica.guia", {},
+    h("thead", {},
+      h("tr.grupo", {}, h("th"), h("th"), h("th.grupo-act", { scope: "colgroup", colspan: cols.length }, t("desgloseB"), " ", etiquetaPropuesta(propia ? "guiaPropia" : "propuesta")), h("th", { colspan: 3 })),
+      h("tr", {}, [t("lectivas"), t("bBloques"), ...cols, t("cAjustado"), t("Dc"), t("total")].map((x) => h("th", { scope: "col" }, x)))),
+    h("tbody", {}, filas.map((f) => h("tr", { class: marca(f) },
+      h("th", { scope: "row" }, f.L), h("td.fuerte", {}, `${f.horasB}:00`),
+      G.filaCentro(guia, f.L, resta, j).v.map((x) => h("td", {}, x || "·")),
+      h("td", {}, K.hm(f.cAjustado)), h("td", {}, K.hm(f.dBloques)),
+      h("td", {}, K.hm(f.totalABBloques + f.cAjustado + f.dBloques))))));
+
+  const fuente = j.id === "propia" ? t("guiaFuentePropia") : t(`guiaFuente${j.id}`);
+  return h("section.guia-imprimible", {},
+    h("div.tarjeta.no-imprimir", {},
+      h("div.acciones.izq", {},
+        h("button.primario", { type: "button", onclick: () => window.print() }, t("imprimir")),
+        h("button.secundario", { type: "button", onclick: () => { history.replaceState(null, "", location.pathname + location.search); S.tab = "tablas"; pintar(); } }, t("volver")))),
+    h("div.tarjeta", {},
+      h("h2", {}, t("guiaCabecera", { x: nombreJornada(j) })),
+      h("p", {}, t("guiaResumen", { l: j.lectivas, b: j.b, c: K.hm(j.c), d: K.hm(j.d), t: total, ab: K.hm((j.lectivas + j.b) * 60) })),
+      h("p.ayuda", {}, fuente),
+      h("h3", {}, t("tProporcional")),
+      h("p.formula", {}, t("fProporcional", { r: resta, b: j.b, c: K.hm(j.c), j: total, l: j.lectivas })),
+      t1,
+      h("ul.lista.notas-guia", {},
+        h("li", {}, t("guiaNotaRedondeo")),
+        h("li", {}, t("guiaNotaDeMas", { l: j.lectivas, m: j.maxDeMas, r: resta, t: total })),
+        h("li", {}, t("guiaNotaParcial"))),
+      h("h3.salto", {}, t("tBloques")),
+      h("p.formula", {}, t("fBloques", { b: j.b, l: j.lectivas })),
+      t2,
+      h("ul.lista.notas-guia", {},
+        h("li", {}, t("guiaNotaBloques")),
+        h("li", {}, t("notaPropuesta")),
+        h("li", {}, t("guiaNotaItin"))),
+      h("p.pie-guia", {}, t("generado", { v: VERSION, f: fechaVersion() }))));
 }
 
 // ------------------------------------------------------------------ novedades (CHANGELOG.md)
@@ -497,12 +664,14 @@ function vistaCambios() {
 function vistaNorma() {
   const e = ENLACES[S.idioma];
   return h("section", {},
-    h("div.tarjeta", {}, h("h2", {}, t("normaTitulo")), h("ul.lista", {}, [1, 2, 3, 4, 5, 6].map((i) => h("li", {}, t(`norma${i}`)))),
+    h("div.tarjeta", {}, h("h2", {}, t("normaTitulo")), h("ul.lista", {}, [1, 2, 3, 4, 7, 5, 6].map((i) => h("li", {}, t(`norma${i}`)))),
       h("h3", {}, t("normaEnlaces")),
       h("ul.lista", {},
         h("li", {}, h("a", { href: e.cuaderno, rel: "noopener" }, t("cuaderno"))),
-        h("li", {}, h("a", { href: e.orden, rel: "noopener" }, t("orden"))))),
-    h("div.tarjeta", {}, h("h2", {}, t("comoSeCalcula")), h("ul.lista", {}, [1, 2, 3].map((i) => h("li", {}, t(`calc${i}`))))));
+        h("li", {}, h("a", { href: e.orden, rel: "noopener" }, t("orden"))),
+        h("li", {}, h("a", { href: e.acuerdo, rel: "noopener" }, t("acuerdo"))))),
+    h("div.tarjeta", {}, h("h2", {}, t("comoSeCalcula")), h("ul.lista", {}, [1, 2, 3].map((i) => h("li", {}, t(`calc${i}`)))),
+      h("p.ayuda", {}, t("excelNota"))));
 }
 
 // ------------------------------------------------------------------ negociación
@@ -515,7 +684,7 @@ function empezarNegociacion(r) {
   S.editor = {
     modo: "nueva", autor: ads, docente: "", comentario: "",
     centros: usados.map((i) => (r.centros[i].extra ? [nombreCentro(i, c.nombres), r.centros[i].lectivas, r.centros[i].extra] : [nombreCentro(i, c.nombres), r.centros[i].lectivas])),
-    adscripcion: ads, resta: c.resta,
+    adscripcion: ads, resta: c.resta, jornada: jornadaParaEnlace(J()), J: J(),
     b: usados.map((i) => r.centros[i].b), c: usados.map((i) => r.centros[i].c), d: usados.map((i) => r.centros[i].d),
     dias: Array(5).fill(-1), criterio: c.criterio,
   };
@@ -557,12 +726,12 @@ function desglosePorEtiqueta(p) {
 }
 
 /** Tabla de una propuesta. Si hay propuesta anterior (ant), resalta lo que ha cambiado. */
-function tablaPropuesta(centros, p, resta, ant = null) {
+function tablaPropuesta(centros, p, resta, ant = null, jornada = J()) {
   const nombres = centros.map((x) => x[0]);
   const lect = centros.map((x) => x[1]);
   const ex = extrasDe(centros);
   const li = lect.map((l, i) => l + ex[i]);
-  const rev = N.revisar({ lectivas: lect, resta, reparto: { b: p.b, c: p.cm, d: p.dm }, dias: p.ds, desglose: p.ac, extra: ex });
+  const rev = N.revisar({ lectivas: lect, resta, reparto: { b: p.b, c: p.cm, d: p.dm }, dias: p.ds, desglose: p.ac, extra: ex, jornada });
   const tot = rev.tot;
   let cambios = 0;
   // celda con el valor nuevo y, si cambia respecto a la anterior, el de antes
@@ -668,7 +837,7 @@ function vistaPropuesta() {
         onclick: () => {
           S.editor = {
             modo: "contra", autor: S.actor, docente: e.d, comentario: comentario.value,
-            centros: e.c, adscripcion: e.a, resta: e.r,
+            centros: e.c, adscripcion: e.a, resta: e.r, jornada: e.j, J: N.jornadaDe(e),
             b: p.b.slice(), c: p.cm.slice(), d: p.dm.slice(), dias: p.ds.slice(), criterio: 0,
             // sin desglose propio en la propuesta, se parte del de serie (no de la guía de este navegador)
             guia: p.ac ? S.guia : G.vacia(),
@@ -694,10 +863,11 @@ function vistaPropuesta() {
         h("div", {},
           h("h2", {}, `${t("docente")}: ${e.d || "—"}`),
           h("p.ayuda", {}, e.c.map(([n, l, m], i) => `${n} (${textoLectivas(l, m || 0)}${i === e.a ? ` · ${t("adscrito")}` : ""})`).join(" · "),
-            e.r !== K.RESTA_POR_DEFECTO ? ` · ${t("resta")}: ${e.r} h` : "")),
+            e.r !== N.jornadaDe(e).restaMax ? ` · ${t("resta", { l: N.jornadaDe(e).lectivas })}: ${e.r} h` : ""),
+          h("p.ayuda", {}, t("jornadaEnlace", { x: nombreJornada(N.jornadaDe(e)) }))),
         h("div.huella", { title: t("huellaAyuda") }, h("span.etiqueta", {}, t("huella")), h("code", {}, S.huella))),
       estado,
-      tablaPropuesta(e.c, p, e.r, propuestaAnterior(e, iv)),
+      tablaPropuesta(e.c, p, e.r, propuestaAnterior(e, iv), N.jornadaDe(e)),
       h("p.solo-imprimir", {}, t("generado", { v: VERSION, f: fechaVersion() }))),
     acciones,
     h("div.tarjeta", {}, h("h2", {}, t("historial")), historial));
@@ -729,7 +899,7 @@ function vistaEditor() {
   const li = lect.map((l, i) => l + ex[i]);
   const n = nombres.length;
   const revision = h("div");
-  const totales = K.totalesDocente(lect, ed.resta, ex);
+  const totales = K.totalesDocente(lect, ed.resta, ex, ed.J);
   const celdasTotal = [];
   const celdaDif = [];
   const boton = h("button.primario", { type: "button", onclick: () => crear() }, t("crearEnlace"));
@@ -744,7 +914,7 @@ function vistaEditor() {
     h("p.ayuda", {}, t("tipoRepartoAyuda")));
 
   function recalcular() {
-    const rev = N.revisar({ lectivas: lect, resta: ed.resta, reparto: ed, dias: ed.dias, desglose: ed.ac, extra: ex });
+    const rev = N.revisar({ lectivas: lect, resta: ed.resta, reparto: ed, dias: ed.dias, desglose: ed.ac, extra: ex, jornada: ed.J });
     totalesAct.forEach((celda, j) => { celda.textContent = `${ed.ac.v.reduce((a, v) => a + (v[j] || 0), 0)}:00`; });
     const errHM = ed.c.some((x) => x === null) || ed.d.some((x) => x === null);
     for (let i = 0; i < n; i++) {
@@ -764,7 +934,7 @@ function vistaEditor() {
   function criterioActual() {
     if (ed.c.some((x) => x === null) || ed.d.some((x) => x === null)) return -1;
     const coincide = (k) => {
-      const r = K.itinerancia(lect, k, ed.adscripcion + 1, ed.resta, ex);
+      const r = K.itinerancia(lect, k, ed.adscripcion + 1, ed.resta, ex, ed.J);
       return r && r.centros.every((x, i) => x.b === ed.b[i] && x.c === ed.c[i] && x.d === ed.d[i]);
     };
     if (ed.criterio >= 0 && coincide(ed.criterio)) return ed.criterio;
@@ -877,7 +1047,7 @@ function vistaEditor() {
     : h("p", {}, h("strong", {}, `${t("propone")}: `), nombres[ed.autor]);
 
   function restablecer() {
-    const r = K.itinerancia(lect, ed.criterio, ed.adscripcion + 1, ed.resta, ex);
+    const r = K.itinerancia(lect, ed.criterio, ed.adscripcion + 1, ed.resta, ex, ed.J);
     ed.b = r.centros.map((x) => x.b); ed.c = r.centros.map((x) => x.c); ed.d = r.centros.map((x) => x.d);
     ed.ac = G.desgloseInicial(ed.guia, ed.b); ed.acAuto = ed.b.map(() => true);
     pintar();
@@ -886,7 +1056,7 @@ function vistaEditor() {
   async function crear() {
     const reparto = { b: ed.b, c: ed.c, d: ed.d };
     const estado = ed.modo === "nueva"
-      ? N.nuevoEstado({ docente: ed.docente, centros: ed.centros, adscripcion: ed.adscripcion, resta: ed.resta, autor: ed.autor, reparto, dias: ed.dias, comentario: ed.comentario, desglose: ed.ac })
+      ? N.nuevoEstado({ docente: ed.docente, centros: ed.centros, adscripcion: ed.adscripcion, resta: ed.resta, jornada: ed.jornada, autor: ed.autor, reparto, dias: ed.dias, comentario: ed.comentario, desglose: ed.ac })
       : N.conPropuesta(S.neg, { autor: ed.autor, reparto, dias: ed.dias, comentario: ed.comentario, desglose: ed.ac });
     S.editor = null;
     await publicar(estado);
@@ -895,6 +1065,7 @@ function vistaEditor() {
   recalcular();
   return h("section", {}, h("div.tarjeta", {},
     h("h2", {}, ed.modo === "nueva" ? t("nueva") : t("contraproponer")),
+    h("p.ayuda", {}, t("jornadaEnlace", { x: nombreJornada(ed.J) })),
     h("div.opciones", {}, docente, autor),
     cajaCriterio,
     revision,
@@ -939,6 +1110,6 @@ async function cargarDesdeHash() {
   return true;
 }
 
-window.addEventListener("hashchange", async () => { if (leerHashConsulta() || await cargarDesdeHash()) pintar(); });
-if (!leerHashConsulta()) await cargarDesdeHash();
+window.addEventListener("hashchange", async () => { if (leerHashConsulta() || leerHashGuia() || await cargarDesdeHash()) { pintar(); window.scrollTo(0, 0); } });
+if (!leerHashConsulta() && !leerHashGuia()) await cargarDesdeHash();
 pintar();

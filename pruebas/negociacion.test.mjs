@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { itinerancia } from "../app/calculo.js";
+import * as k from "../app/calculo.js";
 import * as n from "../app/negociacion.js";
 
 const r = itinerancia([14, 4], 0, 1, 2);
@@ -85,4 +86,38 @@ test("lectivas de más en la negociación", async () => {
   assert.throws(() => n.sanear({ ...e, c: [["Centro 1", 14, 3], ["Centro 2", 4]] }), /lectivas/);
   assert.throws(() => n.sanear({ ...e, c: [["Centro 1", 15, 2], ["Centro 2", 4]] }), /lectivas/);
   assert.throws(() => n.sanear({ ...e, c: [["Centro 1", 14, 2], ["Centro 2", 4, 1]] }), /lectivas/);
+});
+
+test("jornada en el enlace: sin ella es la de 37:30 y conserva la huella", async () => {
+  const e = base();
+  assert.equal(e.j, undefined);
+  assert.equal(n.jornadaDe(e).id, "2026");
+  const h0 = await n.huella(e);
+  const e35 = n.sanear({ ...e, j: "2027" });
+  assert.equal(n.jornadaDe(e35).id, "2027");
+  assert.notEqual(await n.huella(e35), h0);
+  assert.deepEqual(await n.decodificar(await n.codificar(e35)), e35);
+  const propia = { lectivas: 17, b: 6, c: 150, d: 405, maxDeMas: 3, restaMax: 1 };
+  // 14 + 4 = 18 no cabe en una jornada de 17 lectivas
+  assert.throws(() => n.sanear({ ...e, j: propia, r: 1 }), /lectivas/);
+  const ep = n.sanear({ ...e, c: [["Centro 1", 13], ["Centro 2", 4]], j: propia, r: 1 });
+  assert.deepEqual(ep.j, propia);
+  assert.equal(n.jornadaDe(ep).lectivas, 17);
+  assert.deepEqual(await n.decodificar(await n.codificar(ep)), ep);
+  assert.throws(() => n.sanear({ ...e, j: "2030" }), /jornada/);
+  assert.throws(() => n.sanear({ ...e, j: { ...propia, b: 9 } }), /jornada/);
+});
+
+test("con 35 h la revisión usa los totales de esa jornada", () => {
+  const { itinerancia, PERFILES } = k;
+  const j = PERFILES[2027];
+  const r35 = itinerancia([14, 4], 0, 1, 2, null, j);
+  const rep = { b: r35.centros.map((c) => c.b), c: r35.centros.map((c) => c.c), d: r35.centros.map((c) => c.d) };
+  const rev = n.revisar({ lectivas: [14, 4], resta: 2, reparto: rep, dias: [0, 0, 0, 1, 0], jornada: j });
+  assert.equal(rev.errores.length, 0);
+  assert.equal(rev.tot.jornada, 35 * 60);
+  // el reparto de 37:30 no cuadra con la de 35 h
+  const r37 = itinerancia([14, 4], 0, 1, 2);
+  const rev2 = n.revisar({ lectivas: [14, 4], resta: 2, reparto: { b: r37.centros.map((c) => c.b), c: r37.centros.map((c) => c.c), d: r37.centros.map((c) => c.d) }, dias: [0, 0, 0, 1, 0], jornada: j });
+  assert.ok(rev2.errores.some((x) => x.clave === "errSumaC"));
 });

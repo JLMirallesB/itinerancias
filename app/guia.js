@@ -4,7 +4,7 @@
 //
 // Guía: { centro: {o, f}, itin: {o, f} }
 //   o  nombres de las otras actividades (columnas que se añaden al final)
-//   f  filas cambiadas: centro por lectivas (2-20), itinerante por horas B (0-7). Las que no
+//   f  filas cambiadas: centro por lectivas (2-29, según la jornada), itinerante por horas B (0-7). Las que no
 //      están usan la propuesta de serie con 0 h en las otras.
 
 import { actividadesBloques, actividadesItinerante, bloques, RESTA_POR_DEFECTO } from "./calculo.js";
@@ -22,8 +22,8 @@ const iguales = (a, b) => a.length === b.length && a.every((x, i) => x === b[i])
 
 export const vacia = () => ({ centro: { o: [], f: {} }, itin: { o: [], f: {} } });
 
-export const serieCentro = (L, resta = RESTA_POR_DEFECTO) => {
-  const a = actividadesBloques(L, resta);
+export const serieCentro = (L, resta = RESTA_POR_DEFECTO, j = undefined) => {
+  const a = actividadesBloques(L, resta, 0, j);
   return COLS_CENTRO.map((k) => a[k]);
 };
 export const serieItin = (n) => {
@@ -34,7 +34,7 @@ export const serieItin = (n) => {
 /** Limpia una guía leída del navegador o de un fichero: lo que no se entiende se descarta. */
 export function sanearGuia(g) {
   const out = vacia();
-  for (const [parte, ncols, claves] of [["centro", COLS_CENTRO.length, (k) => k >= 2 && k <= 20], ["itin", COLS_ITIN.length, (k) => k >= 0 && k <= MAX_HB]]) {
+  for (const [parte, ncols, claves] of [["centro", COLS_CENTRO.length, (k) => k >= 2 && k <= 29], ["itin", COLS_ITIN.length, (k) => k >= 0 && k <= MAX_HB]]) {
     const x = g?.[parte];
     if (!x || typeof x !== "object") continue;
     const o = Array.isArray(x.o) ? x.o.slice(0, MAX_OTRAS).map((s) => texto(s, MAX_NOMBRE)) : [];
@@ -61,8 +61,8 @@ function fila(parte, clave, serie, horasB) {
   return { v: p.slice(), propia: !iguales(p, base), invalida: false };
 }
 
-export const filaCentro = (g, L, resta = RESTA_POR_DEFECTO) =>
-  fila(g.centro, L, serieCentro(L, resta), bloques(L, resta).horasB);
+export const filaCentro = (g, L, resta = RESTA_POR_DEFECTO, j = undefined) =>
+  fila(g.centro, L, serieCentro(L, resta, j), bloques(L, resta, 0, j).horasB);
 export const filaItin = (g, n) => fila(g.itin, n, serieItin(n), n);
 
 /** Guarda una fila editada; si coincide con la de serie, se borra. */

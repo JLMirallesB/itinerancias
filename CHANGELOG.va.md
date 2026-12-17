@@ -4,6 +4,21 @@ Registre de canvis d'Itineràncies (web i Excel). La versió i la data ixen tamb
 
 <!-- Traducció de CHANGELOG.md: mantín les mateixes entrades i el mateix format. -->
 
+## 1.1.0 — 17-12-2026
+
+### Web
+- Jornada de 35 hores des de l'1-1-2027 (Acord del Consell de 27-11-2026 i Instrucció de la Secretaria Autonòmica d'Educació de 17-12-2026): 18 lectives + 7 complementàries setmanals + 3 de còmput mensual + 7 de lliure disposició. És la jornada que ix per defecte.
+- D passa a dir-se «Lliure disposició» (abans «Preparació»), com en la normativa: preparar classes, corregir, formar-se…; no exigeix presència al centre.
+- Selector «Jornada» a la capçalera: de l'1-1-2027 al 31-8-2027 (35 h), fins al 31-12-2026 (37:30) o personalitzada, per a provar altres repartiments (lectives, complementàries setmanals, còmput mensual, lliure disposició, lectives de més i complementàries que es resten per cada una).
+- Arredoniment: B i C proporcionals al minut, i la lliure disposició (D) completa la jornada proporcional arredonida al minut, de manera que el total és sempre la part exacta del contracte. Amb 37:30 els resultats no canvien.
+- Si en blocs d'1 h el còmput mensual no arriba per a compensar l'arredoniment de B, es queda en 0 i el que falta ix de la lliure disposició (amb avís). Amb les jornades de 35 h i 37:30 no passa.
+- La jornada viatja en els enllaços de consulta i de negociació i compta per a l'empremta. Els enllaços d'abans s'obrin amb 37:30 i conserven l'empremta.
+- Normativa: la nova jornada i enllaç a l'acord del Consell en el DOGV.
+- Guia per a imprimir (Taules): com queda la jornada segons les lectives, amb el repartiment proporcional i les complementàries en blocs d'1 h, en dues pàgines A4. Es pot imprimir la de la jornada triada (també la personalitzada) o descarregar el PDF ja fet de cada jornada oficial: de l'1-1-2027 al 31-8-2027 (35 h) o fins al 31-12-2026 (37:30), en castellà o en valencià.
+
+### Excel
+- No s'actualitza a la jornada de 35 h: continua calculant amb 37:30 (versió 1.0.3) i s'actualitzarà quan es coneguen les instruccions d'inici de curs 2027-28. Es pot continuar descarregant.
+
 ## 1.0.3 — 7-11-2026
 
 ### Web i Excel

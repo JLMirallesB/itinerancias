@@ -3,7 +3,9 @@
 Calculadora del reparto de la jornada docente (GVA) según las horas lectivas, pensada sobre
 todo para **docentes itinerantes** entre 2 o 3 centros.
 
-- **Excel** (`excel/reparto-horas-docentes.xlsx`):
+- **Excel** (`excel/reparto-horas-docentes.xlsx`). **Calcula con la jornada de 37:30: no está
+  actualizado a la de 35 h** (desde el 1-1-2027) y se actualizará cuando se conozcan las
+  instrucciones de inicio de curso 2027-28. Se puede seguir descargando.
   - reparto proporcional de complementarias, cómputo mensual y preparación de 2 a 20 lectivas,
     redondeado al minuto;
   - propuesta de complementarias en bloques de 1 h (guardia, tutoría, reunión de
@@ -11,7 +13,10 @@ todo para **docentes itinerantes** entre 2 o 3 centros.
   - comparativa entre ambos;
   - calculadora de itinerancia: lectivas de cada centro → reparto de A, B, C y D por centro.
 - **Web** (GitHub Pages, `index.html` + `app/`): <https://jlmirallesb.github.io/itinerancias/>
-  - las mismas calculadoras que el Excel, en castellano y valenciano;
+  - las mismas calculadoras que el Excel, en castellano y valenciano, con la jornada elegible:
+    35 h del 1-1-2027 al 31-8-2027 (por defecto), 37:30 hasta el 31-12-2026 o una personalizada;
+  - **guía para imprimir** de cada jornada (dos páginas A4): desde la web o en PDF ya hecho en
+    `guias/` (`python3 guias/generar.py` los rehace con Chrome sin ventana);
   - **negociación entre centros sin servidor**: un centro propone un reparto y la web genera un
     enlace con todo dentro (en el `#`, que no llega al servidor). El otro centro acepta o
     contrapropone y genera un enlace nuevo con el historial. Cuando todos aceptan, hay acuerdo

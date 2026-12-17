@@ -3,13 +3,33 @@
 // redondeo «mitad hacia arriba» como ROUND de Excel. Sin dependencias; funciona en el
 // navegador y en Node (node --test pruebas/).
 
-export const LECTIVAS_COMPLETA = 18;
-export const COMPLEMENTARIAS = 7; // B, horario semanal fijo
-export const COMPUTO_MENSUAL = 5; // C
-export const PREPARACION = 7.5; // D
-export const RESTA_POR_DEFECTO = 2; // h de B que se restan por lectiva por encima de 18 («como máximo dos»)
-export const MAX_LECTIVAS = 20;
-export const MAX_DE_MAS = 2; // lectivas de más sobre las contratadas (también con contrato parcial)
+// Jornada completa: perfiles (17-12-2026). Hasta el 31-12-2026, 37:30 (resolución de inicio de curso
+// 2026-27, 6.1.1); desde el 1-1-2027, 35 h (Acuerdo del Consell de 27-11-2026 e Instrucción de la SAE de
+// 17-12-2026): 18 + 7 + 3 + 7. lectivas y b en horas enteras; c y d en minutos; maxDeMas = lectivas de
+// más sobre las contratadas; restaMax = h de B que se restan como máximo por cada una («como máximo dos»).
+export const PERFILES = {
+  2026: { id: "2026", lectivas: 18, b: 7, c: 300, d: 450, maxDeMas: 2, restaMax: 2 },
+  2027: { id: "2027", lectivas: 18, b: 7, c: 180, d: 420, maxDeMas: 2, restaMax: 2 },
+};
+export const POR_DEFECTO = "2027"; // el que se abre en la web
+const J0 = PERFILES[2026]; // por defecto en las funciones (y en los enlaces sin jornada, que son de antes)
+export const LIMITES = { lectivas: [10, 25], b: [0, 7], c: [0, 600], d: [0, 900], maxDeMas: [0, 4], restaMax: [0, 2] };
+export const RESTA_POR_DEFECTO = 2;
+
+/** Perfil a partir de su id («2026», «2027») o de un objeto personalizado; null si no es válido. */
+export function sanearJornada(x) {
+  if (typeof x === "string" || typeof x === "number") return PERFILES[x] || null;
+  if (!x || typeof x !== "object") return null;
+  const j = { id: "propia" };
+  for (const [k, [min, max]] of Object.entries(LIMITES)) {
+    const v = x[k];
+    if (!Number.isInteger(v) || v < min || v > max) return null;
+    j[k] = v;
+  }
+  return j;
+}
+export const jornadaMin = (j) => j.lectivas * 60 + j.b * 60 + j.c + j.d;
+export const maxLectivas = (j = J0) => j.lectivas + j.maxDeMas;
 
 // Criterios para la hora de B sobrante (el índice es lo que se guarda).
 export const CRITERIOS = ["proporcional", "mas", "menos", "adscripcion"];
@@ -54,17 +74,23 @@ export function leerHM(texto) {
   return null;
 }
 
-export const restaValida = (r) => (r === 0 || r === 1 || r === 2 ? r : RESTA_POR_DEFECTO);
+export const restaValida = (r, j = J0) => (Number.isInteger(r) && r >= 0 && r <= j.restaMax ? r : j.restaMax);
 
 // 19 o 20 lectivas en las tablas = 18 contratadas + 1 o 2 de más.
-const normalizar = (L, extra = 0) => (L > LECTIVAS_COMPLETA ? [LECTIVAS_COMPLETA, extra + L - LECTIVAS_COMPLETA] : [L, extra]);
+const normalizar = (L, extra, j) => (L > j.lectivas ? [j.lectivas, extra + L - j.lectivas] : [L, extra]);
 
-/** B, C y D proporcionales (minutos) para L lectivas contratadas (2-18). */
-const base = (L) => ({
-  b: red((COMPLEMENTARIAS * 60 * L) / LECTIVAS_COMPLETA),
-  c: red((COMPUTO_MENSUAL * 60 * L) / LECTIVAS_COMPLETA),
-  d: red((PREPARACION * 60 * L) / LECTIVAS_COMPLETA),
-});
+/**
+ * B, C y D proporcionales (minutos) para L lectivas contratadas. Redondeo (17-12-2026): B y C al
+ * minuto; la jornada total es la parte exacta del contrato redondeada al minuto y D se lleva la
+ * diferencia (con 37:30, D sale como antes: 25 min por lectiva).
+ */
+const base = (L, j) => {
+  const b = red((j.b * 60 * L) / j.lectivas);
+  let c = red((j.c * L) / j.lectivas);
+  let d = red((jornadaMin(j) * L) / j.lectivas) - L * 60 - b - c;
+  if (d < 0) { c = Math.max(0, c + d); d = 0; }
+  return { b, c, d };
+};
 
 /**
  * D con lectivas de más: compensa lo que la jornada gana o pierde (extra·60 − lo restado de B) para
@@ -73,38 +99,43 @@ const base = (L) => ({
 export const dConExtra = (d, restadoMin, extra) => Math.max(0, d + restadoMin - extra * 60);
 
 /** Hoja «Reparto proporcional»: minutos de B, C y D para L lectivas (2-20) y las de más. */
-export function proporcional(L0, resta = RESTA_POR_DEFECTO, extra0 = 0) {
-  const [L, extra] = normalizar(L0, extra0);
-  const { b, c, d } = base(L);
+export function proporcional(L0, resta = RESTA_POR_DEFECTO, extra0 = 0, j = J0) {
+  const [L, extra] = normalizar(L0, extra0, j);
+  const { b, c, d } = base(L, j);
   const restado = Math.min(b, resta * extra * 60);
   return { b: b - restado, c, d: dConExtra(d, restado, extra), faltaMin: Math.max(0, resta * extra * 60 - b) };
 }
 
-/** Hoja «Complementarias por bloques»: horas B enteras, C ajustado y D (minutos). */
-export function bloques(L0, resta = RESTA_POR_DEFECTO, extra0 = 0) {
-  const [L, extra] = normalizar(L0, extra0);
-  const { b, c, d } = base(L);
-  const horasB0 = red((COMPLEMENTARIAS * L) / LECTIVAS_COMPLETA); // 3,5 → 4
+/**
+ * Hoja «Complementarias por bloques»: horas B enteras, C ajustado y D (minutos). C absorbe el redondeo
+ * de B; si quedara por debajo de 0, se queda en 0 y lo que falta (cDeD minutos) sale de D.
+ */
+export function bloques(L0, resta = RESTA_POR_DEFECTO, extra0 = 0, j = J0) {
+  const [L, extra] = normalizar(L0, extra0, j);
+  const { b, c, d } = base(L, j);
+  const horasB0 = red((j.b * L) / j.lectivas); // 3,5 → 4
+  const c1 = c - (horasB0 * 60 - b);
+  const cDeD = Math.max(0, -c1);
   const restado = Math.min(horasB0, resta * extra);
-  return { horasB: horasB0 - restado, c: c - (horasB0 * 60 - b), d: dConExtra(d, restado * 60, extra), faltaB: Math.max(0, resta * extra - horasB0) };
+  return { horasB: horasB0 - restado, c: c1 + cDeD, d: dConExtra(Math.max(0, d - cDeD), restado * 60, extra), faltaB: Math.max(0, resta * extra - horasB0), cDeD };
 }
 
-export function actividadesBloques(L0, resta = RESTA_POR_DEFECTO, extra0 = 0) {
-  const [L, extra] = normalizar(L0, extra0);
-  const n = bloques(L, resta, extra).horasB;
+export function actividadesBloques(L0, resta = RESTA_POR_DEFECTO, extra0 = 0, j = J0) {
+  const [L, extra] = normalizar(L0, extra0, j);
+  const n = bloques(L, resta, extra, j).horasB;
   const [guardia, tutoria, reunion, organizacion] = extra > 0 ? patronConExtra(n) : PATRON[n];
   return { guardia, tutoria, reunion, organizacion };
 }
 
 /** Fila completa de las tablas para L lectivas (o L contratadas y `extra` de más). */
-export function fila(L, resta = RESTA_POR_DEFECTO, extra = 0) {
-  const p = proporcional(L, resta, extra);
-  const k = bloques(L, resta, extra);
+export function fila(L, resta = RESTA_POR_DEFECTO, extra = 0, j = J0) {
+  const p = proporcional(L, resta, extra, j);
+  const k = bloques(L, resta, extra, j);
   const li = L + extra; // lectivas que imparte
   return {
     L, extra, li, ...p, totalAB: li * 60 + p.b, total: li * 60 + p.b + p.c + p.d,
-    horasB: k.horasB, cAjustado: k.c, totalABBloques: li * 60 + k.horasB * 60, faltaB: k.faltaB,
-    actividades: actividadesBloques(L, resta, extra),
+    horasB: k.horasB, cAjustado: k.c, dBloques: k.d, cDeD: k.cDeD, totalABBloques: li * 60 + k.horasB * 60, faltaB: k.faltaB,
+    actividades: actividadesBloques(L, resta, extra, j),
   };
 }
 
@@ -127,14 +158,14 @@ const comparar = (a, b) => {
  * criterio: índice en CRITERIOS; adscripcion: 1, 2 o 3. Devuelve null si las contratadas no suman
  * un entero entre 2 y 18 o las de más no son válidas. Minutos en b/c/d; `exacta` = parte exacta.
  */
-export function itinerancia(lectivas, criterio = 0, adscripcion = 1, resta = RESTA_POR_DEFECTO, extra = null) {
+export function itinerancia(lectivas, criterio = 0, adscripcion = 1, resta = RESTA_POR_DEFECTO, extra = null, j = J0) {
   const ls = lectivas.map((x) => Number(x) || 0);
   const ex = (extra || ls.map(() => 0)).map((x) => Number(x) || 0);
   const L = ls.reduce((a, b) => a + b, 0);
-  if (!(L >= 2 && L <= LECTIVAS_COMPLETA && Number.isInteger(L))) return null;
+  if (!(L >= 2 && L <= j.lectivas && Number.isInteger(L))) return null;
   if (ex.length !== ls.length || ex.some((e, i) => !Number.isInteger(e) || e < 0 || (e > 0 && ls[i] <= 0))
-    || ex.reduce((a, b) => a + b, 0) > MAX_DE_MAS) return null;
-  const { horasB: horasB0, c: cTot, d: dTot } = bloques(L, resta);
+    || ex.reduce((a, b) => a + b, 0) > j.maxDeMas) return null;
+  const { horasB: horasB0, c: cTot, d: dTot, cDeD } = bloques(L, resta, 0, j);
   const n = ls.length;
   const cuota = ls.map((l) => (horasB0 * l) / L);
   const entera = cuota.map((q) => Math.trunc(q + 1e-9));
@@ -147,7 +178,7 @@ export function itinerancia(lectivas, criterio = 0, adscripcion = 1, resta = RES
     return [
       [resto[i], l, -i],
       [l, resto[i], -i],
-      [21 - l, resto[i], -i],
+      [100 - l, resto[i], -i],
       [i + 1 === adscripcion ? 1 : 0, resto[i], l, -i],
     ][criterio];
   };
@@ -196,20 +227,20 @@ export function itinerancia(lectivas, criterio = 0, adscripcion = 1, resta = RES
       exacta: (jornada0 * l) / L,
     };
   });
-  return { Lc: L, L: L + E, extra: E, horasB, faltaB, c: cTot, d: dFinal, jornada, centros };
+  return { Lc: L, L: L + E, extra: E, horasB, faltaB, c: cTot, d: dFinal, jornada, centros, cDeD };
 }
 
 /** Totales que deben respetar las propuestas de reparto (para la negociación). */
-export function totalesDocente(lectivas, resta = RESTA_POR_DEFECTO, extra = null) {
+export function totalesDocente(lectivas, resta = RESTA_POR_DEFECTO, extra = null, j = J0) {
   const ls = lectivas.map((x) => Number(x) || 0);
   const ex = (extra || ls.map(() => 0)).map((x) => Number(x) || 0);
   const Lc = ls.reduce((a, b) => a + b, 0);
   const E = ex.reduce((a, b) => a + b, 0);
-  if (!(Lc >= 2 && Lc <= LECTIVAS_COMPLETA && Number.isInteger(Lc)) || E > MAX_DE_MAS) return null;
-  const { horasB: horasB0, c, d: d0 } = bloques(Lc, resta);
+  if (!(Lc >= 2 && Lc <= j.lectivas && Number.isInteger(Lc)) || E > j.maxDeMas) return null;
+  const { horasB: horasB0, c, d: d0, cDeD } = bloques(Lc, resta, 0, j);
   const restado = Math.min(horasB0, resta * E);
   const horasB = horasB0 - restado;
   const d = dConExtra(d0, restado * 60, E);
   const jornada0 = Lc * 60 + horasB0 * 60 + c + d0; // la del contrato
-  return { Lc, L: Lc + E, extra: E, horasB0, horasB, faltaB: Math.max(0, resta * E - horasB0), c, d0, d, jornada0, jornada: (Lc + E) * 60 + horasB * 60 + c + d };
+  return { Lc, L: Lc + E, extra: E, horasB0, horasB, faltaB: Math.max(0, resta * E - horasB0), c, d0, d, cDeD, jornada0, jornada: (Lc + E) * 60 + horasB * 60 + c + d };
 }

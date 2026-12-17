@@ -231,10 +231,12 @@ button.enlace-texto:disabled { opacity: 0.4; cursor: not-allowed; }
 .mensajes + .desplazable, .mensajes + h3 { margin-top: 16px; }
 .tipo-reparto.manual { border-color: var(--aviso); background: var(--aviso-fondo); }
 .tipo-reparto.manual .descripcion { color: var(--aviso); font-weight: 600; }
-.boton-descarga { display: inline-flex; align-items: center; border: 1px solid var(--linea-fuerte); border-radius: var(--radio); padding: 4px 10px; font-size: 0.85rem; text-decoration: none; color: var(--texto); }
+.boton-descarga { white-space: nowrap; display: inline-flex; align-items: center; border: 1px solid var(--linea-fuerte); border-radius: var(--radio); padding: 4px 10px; font-size: 0.85rem; text-decoration: none; color: var(--texto); }
 .boton-descarga::before { content: "↓"; margin-right: 6px; }
 .boton-descarga:hover { background: var(--tinta); color: var(--tinta-texto); }
 .ajustes { align-items: center; }
+.jornada { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+.jornada select { font-size: 0.85rem; }
 
 /* Cambios respecto a la propuesta anterior: subrayado de aviso, sin depender solo del color */
 td.cambio, .dia.cambio { background: var(--aviso-fondo); }
@@ -252,3 +254,28 @@ td.cambio { font-weight: 600; box-shadow: inset 0 -2px 0 var(--aviso); }
 .version { font-size: 0.8rem; color: var(--texto-3); font-family: var(--mono); }
 .version a { color: var(--texto-2); }
 .enlace-consulta { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Guía para imprimir (#guia): dos páginas A4, siempre en claro al imprimir */
+.guia-imprimible h3 { margin: 18px 0 4px; }
+.guia-imprimible .formula { margin-bottom: 8px; }
+table.guia th, table.guia td { padding: 3px 6px; }
+.notas-guia { font-size: 0.85rem; color: var(--texto-2); margin-top: 8px; }
+.notas-guia li { margin-bottom: 3px; }
+.pie-guia { font-size: 0.75rem; color: var(--texto-3); margin-top: 14px; }
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+  :root:not([data-x]), :root[data-tema] {
+    --fondo: #fff; --superficie: #fff; --texto: #000; --texto-2: #333; --texto-3: #666;
+    --linea: #bbb; --linea-fuerte: #000; --sombreado: #eee; --tinta: #000; --tinta-texto: #fff;
+    color-scheme: light;
+  }
+  .guia-imprimible { font-size: 9pt; line-height: 1.35; }
+  .guia-imprimible table.guia th, .guia-imprimible table.guia td { padding: 1.5px 6px; }
+  .guia-imprimible h2 { margin: 0 0 4pt; }
+  .guia-imprimible p { margin: 3pt 0; }
+  .guia-imprimible h3 { margin: 8pt 0 2pt; }
+  .guia-imprimible .notas-guia { font-size: 8pt; margin-top: 4pt; }
+  .guia-imprimible .salto { break-before: page; margin-top: 0; }
+  .guia-imprimible table { break-inside: avoid; }
+  .cabecera .ajustes { display: none !important; }
+}

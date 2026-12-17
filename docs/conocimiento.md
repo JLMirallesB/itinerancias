@@ -43,6 +43,31 @@ baja de 0. En itinerancia D compensa en cada centro (+ lo restado allí, − sus
 centro quedara en negativo, lo que falta sale del de más D), así la parte exacta de cada centro es la
 del contrato.
 
+## 1 bis. Jornada de 35 h desde el 1-1-2027 (decidido el 17-12-2026)
+
+**Fuentes** (leídas el 17-12-2026; la instrucción, entera por Claude): Acuerdo del Consell de 27-11-2026 (DOGV núm. 10505, 1-12-2026; ratifica el de la Mesa Sectorial de Educación de 30-06-2026), [PDF es](https://dogv.gva.es/datos/2026/12/01/pdf/2026_37704_es.pdf) · [va](https://dogv.gva.es/datos/2026/12/01/pdf/2026_37704_va.pdf). Instrucción de 17-12-2026 de la Secretaría Autonómica de Educación (CSV KUUE1K3M:TISM1JAG:9RS5CINM; no sale en el DOGV), vigente del 1-1-2027 al final del curso 2026-27 (novena).
+
+**Lo que dice** [N]:
+- 35 h = 28 de centro (25 de horario fijo semanal presencial + 3 de cómputo mensual) + 7 de libre disposición (segunda). Cuerpos de 18 lectivas, Música y AAEE incluido (cuarta.1): **18 + 7 + 3 + 7**. Bajan el cómputo mensual (5 → 3, «por meses naturales») y la libre disposición (7:30 → 7); las lectivas y las complementarias semanales no cambian.
+- Más de 18 lectivas (cuarta.4): se mantiene el horario fijo semanal tal como se aprobó y el cómputo mensual también baja. No dice nada de la compensación de 19-20; sigue la de la resolución de inicio de curso (6.1.1.2, «como máximo dos»), porque lo demás de esas instrucciones se sigue aplicando (séptima.2).
+- Reducción de jornada, tiempo parcial y puestos compartidos (anexo, diligencia, punto 4): «la parte proporcional de cada tipo de horas que corresponda a su jornada». No habla de redondeos. Que la proporción salga de las lectivas (x/18) es criterio nuestro, como antes [I].
+- Itinerantes: la instrucción no los nombra; sigue la Orden 44/2012 [I]. ITACA: no se vuelven a grabar horarios; diligencia en la PGA hasta el 5-2-2027 (quinta y sexta).
+- Curso 2027-28: lo regulará un decreto nuevo de jornada y horario; ningún texto adelanta su reparto.
+
+**Decisiones del usuario:**
+- **Perfiles de jornada** en la web (selector en la cabecera): «Desde el 1-1-2027 (35 h)», por defecto; «Hasta el 31-12-2026 (37:30)»; y «Personalizada» (lectivas, B en horas enteras 0-7, C y D en minutos, máximo de lectivas de más 0-4 y resta máxima 0-2), para probar el reparto del decreto que venga. Todo el cálculo sale del perfil (`PERFILES` en `referencia.py` y `calculo.js`).
+- **Redondeo (b2):** B y C proporcionales al minuto; la jornada total es la parte exacta del contrato redondeada al minuto y **D se lleva la diferencia**. Motivo: con 37:30, B y C dejaban fracciones de minuto opuestas (B + C = 40 min por lectiva) y D era entero (25 min/lectiva), así que la suma cuadraba sola; con 35 h, C sale a 10 min/lectiva y B y D a 23 min 20 s/lectiva, con la misma fracción, y en 12 de las 18 filas (las que no son múltiplo de 3) la suma se iba ±1 min de la parte exacta (14 → 27:14 en vez de 27:13). Se eligió D porque la libre disposición no exige presencia ni control horario. Con 37:30 no cambia ningún resultado (los 63 casos siguen iguales).
+- **Bloques de 1 h:** igual que antes; C absorbe el redondeo de B a horas enteras. Con 35 h C queda pequeño con pocas lectivas (2 lectivas → 1 h B y 0:07 C) pero nunca negativo. Si en un perfil personalizado quedara negativo, C se queda en 0 y lo que falta sale de D, con aviso.
+- **Itinerancia:** sin cambios; B en horas enteras por centro con el criterio elegible, C y D proporcionales al minuto. Como B sigue siendo 7, las horas B de cada centro salen iguales que con 37:30 (14 + 4 → 5 + 2).
+- **19-20 lectivas:** la misma resta de 0 a 2 h de B por lectiva de más y D compensa hasta la jornada del contrato (18 + 1 → D 8:00; 18 + 2 → 9:00; 35 h).
+- **Excel:** no se actualiza a 35 h. Sigue con 37:30 (versión 1.0.3), descargable y con el aviso en la web y el README, hasta que se conozcan las instrucciones de inicio de curso 2027-28. Por eso, desde la web 1.1.0, la versión de la web y la de la Portada del Excel ya no coinciden.
+
+**Enlaces:** la negociación guarda la jornada en `j` (id del perfil o el perfil personalizado) y entra en la huella; sin `j` el enlace es de antes y se abre con 37:30, con la misma huella (comprobado: 14 + 4 da `DCS-SZJ` con el código de la 1.0.3 y con el de la 1.1.0). La consulta lleva `&j=2027` o `&j=lectivas.b.c.d.maxDeMas.restaMax`; sin `j`, 37:30.
+
+**Guía para imprimir** (pedida el 17-12-2026): vista `#guia?j=…&resta=…` con el reparto proporcional y los bloques de 1 h de la jornada, en dos páginas A4 (botón «Ver e imprimir» en Tablas, con la jornada, la resta y la guía de desglose del navegador). Además, un PDF ya hecho por jornada oficial e idioma en `guias/guia-jornada-<id>-<es|va>.pdf` (resta 2 y desglose de serie), que se elige en un desplegable; los genera `guias/generar.py` con Chrome headless. Etiqueta de la de 35 h: «Del 1-1-2027 al 31-8-2027», por la vigencia de la instrucción (final del curso 2026-27). Si llega otro reparto (decreto), se añade su perfil, su id en `GUIAS` de `app/app.js` y en `JORNADAS` de `generar.py`, y se regeneran.
+
+**Nombre de D** (decidido el 17-12-2026): en la web, «D) Libre disposición» (antes «Preparación»), como en los textos oficiales. En el Excel (37:30, sin actualizar) sigue «Preparación».
+
 ## 2. Reparto proporcional (hoja «Reparto proporcional»)
 
 Para L ≤ 18 lectivas: B, C y D = valor de jornada completa × L / 18, **redondeado al minuto**

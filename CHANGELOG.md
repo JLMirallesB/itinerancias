@@ -6,6 +6,21 @@ Registro de cambios de Itinerancias (web y Excel). La versión y la fecha salen 
 cambio. Al publicar, sube también app/version.js y la celda B30 de la Portada del Excel, y escribe
 la misma entrada en valenciano en CHANGELOG.va.md. -->
 
+## 1.1.0 — 17-12-2026
+
+### Web
+- Jornada de 35 horas desde el 1-1-2027 (Acuerdo del Consell de 27-11-2026 e Instrucción de la Secretaría Autonómica de Educación de 17-12-2026): 18 lectivas + 7 complementarias semanales + 3 de cómputo mensual + 7 de libre disposición. Es la jornada que sale por defecto.
+- D pasa a llamarse «Libre disposición» (antes «Preparación»), como en la normativa: preparar clases, corregir, formarse…; no exige presencia en el centro.
+- Selector «Jornada» en la cabecera: del 1-1-2027 al 31-8-2027 (35 h), hasta el 31-12-2026 (37:30) o personalizada, para probar otros repartos (lectivas, complementarias semanales, cómputo mensual, libre disposición, lectivas de más y complementarias que se restan por cada una).
+- Redondeo: B y C proporcionales al minuto, y la libre disposición (D) completa la jornada proporcional redondeada al minuto, de modo que el total es siempre la parte exacta del contrato. Con 37:30 los resultados no cambian.
+- Si en bloques de 1 h el cómputo mensual no llega para compensar el redondeo de B, se queda en 0 y lo que falta sale de la libre disposición (con aviso). Con las jornadas de 35 h y 37:30 no pasa.
+- La jornada viaja en los enlaces de consulta y de negociación y cuenta para la huella. Los enlaces de antes se siguen abriendo con 37:30 y conservan su huella.
+- Normativa: la nueva jornada y enlace al acuerdo del Consell en el DOGV.
+- Guía para imprimir (Tablas): cómo queda la jornada según las lectivas, con el reparto proporcional y las complementarias en bloques de 1 h, en dos páginas A4. Se puede imprimir la de la jornada elegida (también la personalizada) o descargar el PDF ya hecho de cada jornada oficial: del 1-1-2027 al 31-8-2027 (35 h) o hasta el 31-12-2026 (37:30), en castellano o en valenciano.
+
+### Excel
+- No se actualiza a la jornada de 35 h: sigue calculando con 37:30 (versión 1.0.3) y se actualizará cuando se conozcan las instrucciones de inicio de curso 2027-28. Se puede seguir descargando.
+
 ## 1.0.3 — 7-11-2026
 
 ### Web y Excel

@@ -9,13 +9,21 @@ import json
 import math
 import os
 
-# --- Jornada completa (datos facilitados por el usuario) -------------------------------
-LECTIVAS_COMPLETA = 18
-COMPLEMENTARIAS = 7        # B, en horario semanal fijo
-COMPUTO_MENSUAL = 5        # C
-PREPARACION = 7.5          # D
+# --- Jornada completa: perfiles (17-12-2026) -------------------------------------------
+# Hasta el 31-12-2026, 37:30 (resolución de inicio de curso 2026-27, 6.1.1). Desde el 1-1-2027, 35 h
+# (Acuerdo del Consell de 27-11-2026 e Instrucción de la SAE de 17-12-2026): 18 + 7 + 3 + 7. c y d en
+# minutos; b en horas enteras. Todo el cálculo sale del perfil, para poder añadir otros (decreto nuevo).
+PERFILES = {
+    "2026": {"lectivas": 18, "b": 7, "c": 300, "d": 450, "max_de_mas": 2, "resta_max": 2},
+    "2027": {"lectivas": 18, "b": 7, "c": 180, "d": 420, "max_de_mas": 2, "resta_max": 2},
+}
+J0 = PERFILES["2026"]      # por defecto en las funciones: el del Excel (sin actualizar a 35 h)
 RESTA_POR_LECTIVA_EXTRA = 2  # h de B que se restan por cada lectiva de más (0-2; «como máximo dos»)
-MAX_DE_MAS = 2             # lectivas de más sobre las contratadas (decidido el 2-11-2026)
+
+# Redondeo (17-12-2026): B y C proporcionales al minuto; la jornada total es la parte exacta del
+# contrato redondeada al minuto y la preparación (D) se lleva la diferencia. Con 37:30 D sale igual
+# que antes (25 min por lectiva). En bloques de 1 h, C absorbe el redondeo de B; si C quedara por
+# debajo de 0, se queda en 0 y lo que falta sale de D (aviso).
 
 # Lectivas de más (2-11-2026): un docente puede impartir hasta 2 lectivas más de las contratadas,
 # también con contrato parcial. Por cada una se restan `resta` horas de B; C y la proporción salen
@@ -63,18 +71,26 @@ def hm(minutos):
     return f"{s}{m // 60}:{m % 60:02d}"
 
 
-def normalizar(L, extra=0):
+def normalizar(L, extra=0, j=J0):
     """19 o 20 lectivas en las tablas = 18 contratadas + 1 o 2 de más."""
-    if L > LECTIVAS_COMPLETA:
-        return LECTIVAS_COMPLETA, extra + L - LECTIVAS_COMPLETA
+    if L > j["lectivas"]:
+        return j["lectivas"], extra + L - j["lectivas"]
     return L, extra
 
 
-def base(L):
-    """B, C y D proporcionales (minutos) para L lectivas contratadas (2-18)."""
-    return (red(COMPLEMENTARIAS * 60 * L / LECTIVAS_COMPLETA),
-            red(COMPUTO_MENSUAL * 60 * L / LECTIVAS_COMPLETA),
-            red(PREPARACION * 60 * L / LECTIVAS_COMPLETA))
+def jornada_min(j):
+    return j["lectivas"] * 60 + j["b"] * 60 + j["c"] + j["d"]
+
+
+def base(L, j=J0):
+    """B, C y D proporcionales (minutos) para L lectivas contratadas. D = total redondeado − el resto."""
+    LC = j["lectivas"]
+    b = red(j["b"] * 60 * L / LC)
+    c = red(j["c"] * L / LC)
+    d = red(jornada_min(j) * L / LC) - L * 60 - b - c
+    if d < 0:
+        c, d = max(0, c + d), 0
+    return b, c, d
 
 
 def d_con_extra(d, restado_min, extra):
@@ -83,38 +99,41 @@ def d_con_extra(d, restado_min, extra):
     return max(0, d + restado_min - extra * 60)
 
 
-def proporcional(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
+def proporcional(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0, j=J0):
     """Hoja «Reparto proporcional»: minutos de B, C y D para L lectivas (2-20) y las de más."""
-    L, extra = normalizar(L, extra)
-    b, c, d = base(L)
+    L, extra = normalizar(L, extra, j)
+    b, c, d = base(L, j)
     restado = min(b, resta * extra * 60)
     return b - restado, c, d_con_extra(d, restado, extra)
 
 
-def bloques(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
-    """Hoja «Complementarias por bloques»: horas B enteras, C ajustado y D (minutos)."""
-    L, extra = normalizar(L, extra)
-    b, c, d = base(L)
-    horas_b = red(COMPLEMENTARIAS * L / LECTIVAS_COMPLETA)  # 3,5 → 4
+def bloques(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0, j=J0):
+    """Hoja «Complementarias por bloques»: horas B enteras, C ajustado, D (minutos) y los minutos que
+    C no ha podido absorber y han salido de D."""
+    L, extra = normalizar(L, extra, j)
+    b, c, d = base(L, j)
+    horas_b = red(j["b"] * L / j["lectivas"])  # 3,5 → 4
     c_ajustado = c - (horas_b * 60 - b)   # el cómputo mensual absorbe el redondeo
+    de_d = max(0, -c_ajustado)            # si no llega, lo que falta sale de la preparación
+    c_ajustado, d = c_ajustado + de_d, max(0, d - de_d)
     restado = min(horas_b, resta * extra)
-    return horas_b - restado, c_ajustado, d_con_extra(d, restado * 60, extra)
+    return horas_b - restado, c_ajustado, d_con_extra(d, restado * 60, extra), de_d
 
 
-def falta_b(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
+def falta_b(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0, j=J0):
     """Horas de B que no se pueden restar porque B no llega (se avisa)."""
-    L, extra = normalizar(L, extra)
-    return max(0, resta * extra - red(COMPLEMENTARIAS * L / LECTIVAS_COMPLETA))
+    L, extra = normalizar(L, extra, j)
+    return max(0, resta * extra - red(j["b"] * L / j["lectivas"]))
 
 
-def actividades_bloques(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0):
+def actividades_bloques(L, resta=RESTA_POR_LECTIVA_EXTRA, extra=0, j=J0):
     """Guardia, tutoría, reunión y organización de la hoja «Complementarias por bloques»."""
-    L, extra = normalizar(L, extra)
-    n = bloques(L, resta, extra)[0]
+    L, extra = normalizar(L, extra, j)
+    n = bloques(L, resta, extra, j)[0]
     return patron_con_extra(n) if extra > 0 else PATRON[n]
 
 
-def itinerancia(lectivas, criterio=0, adscripcion=1, resta=RESTA_POR_LECTIVA_EXTRA, extra=None):
+def itinerancia(lectivas, criterio=0, adscripcion=1, resta=RESTA_POR_LECTIVA_EXTRA, extra=None, j=J0):
     """Hoja «Itinerancia». lectivas: contratadas en cada centro, lista de 2 o 3 enteros (0 = centro
     no usado); extra: lectivas de más en cada centro (0-2, como mucho 2 en total y solo donde hay
     contratadas). Devuelve None si las contratadas no suman un entero entre 2 y 18 o las de más no
@@ -122,12 +141,12 @@ def itinerancia(lectivas, criterio=0, adscripcion=1, resta=RESTA_POR_LECTIVA_EXT
     en cada centro (lo restado allí − sus lectivas de más) para que la jornada sea la del contrato."""
     extra = list(extra) if extra else [0] * len(lectivas)
     L = sum(lectivas)
-    if not (2 <= L <= LECTIVAS_COMPLETA and L == int(L)):
+    if not (2 <= L <= j["lectivas"] and L == int(L)):
         return None
-    if (len(extra) != len(lectivas) or any(e != int(e) or e < 0 for e in extra) or sum(extra) > MAX_DE_MAS
+    if (len(extra) != len(lectivas) or any(e != int(e) or e < 0 for e in extra) or sum(extra) > j["max_de_mas"]
             or any(e > 0 and l <= 0 for e, l in zip(extra, lectivas))):
         return None
-    horas_b, c_tot, d_tot = bloques(L, resta)
+    horas_b, c_tot, d_tot, _ = bloques(L, resta, 0, j)
     n = len(lectivas)
     cuota = [horas_b * l / L for l in lectivas]
     entera = [int(x + 1e-9) for x in cuota]
@@ -139,7 +158,7 @@ def itinerancia(lectivas, criterio=0, adscripcion=1, resta=RESTA_POR_LECTIVA_EXT
             return (-1,)
         return [(resto[i], lectivas[i], -i),
                 (lectivas[i], resto[i], -i),
-                (21 - lectivas[i], resto[i], -i),
+                (100 - lectivas[i], resto[i], -i),
                 (i + 1 == adscripcion, resto[i], lectivas[i], -i)][criterio]
 
     b = entera[:]
@@ -213,34 +232,60 @@ CASOS += [([14, 0, 0], 0, 1, 2, [2, 0, 0]), ([14, 4, 0], 0, 1, 2, [1, 0, 0]), ([
           ([10, 0, 0], 0, 1, 2, [3, 0, 0]), ([10, 0, 0], 0, 1, 2, [0, 1, 0]), ([10, 5, 0], 0, 1, 2, [2, 1, 0])]
 
 
-def fila(L, resta, extra=0):
+def fila(L, resta, extra=0, j=J0):
     """Fila de las tablas. L: lectivas de la tabla (2-20) o contratadas si extra > 0."""
-    b, c, d = proporcional(L, resta, extra)
-    hb, ca, dd = bloques(L, resta, extra)
-    g, t, r, o = actividades_bloques(L, resta, extra)
+    b, c, d = proporcional(L, resta, extra, j)
+    hb, ca, dd, de_d = bloques(L, resta, extra, j)
+    g, t, r, o = actividades_bloques(L, resta, extra, j)
     li = L + extra  # lectivas que imparte
     x = {"lectivas": L, "resta": resta, "B": hm(b), "C": hm(c), "D": hm(d), "total_AB": hm(li * 60 + b),
          "total": hm(li * 60 + b + c + d), "B_bloques": hb, "C_ajustado": hm(ca),
          "actividades": {"guardia": g, "tutoria": t, "reunion_departamento": r, "organizacion": o}}
+    if de_d:
+        x.update({"D_bloques": hm(dd), "C_de_D": de_d})
     if extra:
-        x = {"de_mas": extra, "B_sin_restar": falta_b(L, resta, extra), **x}
+        x = {"de_mas": extra, "B_sin_restar": falta_b(L, resta, extra, j), **x}
     return x
 
 
+# Perfiles inventados para probar la parte general: poco cómputo mensual (C se queda en 0 en bloques y
+# lo que falta sale de D), y otra jornada lectiva (17) con 3 lectivas de más y compensación de 1 h.
+PRUEBA = {
+    "c_pequeno": {"lectivas": 18, "b": 7, "c": 20, "d": 420, "max_de_mas": 2, "resta_max": 2},
+    "lectivas_17": {"lectivas": 17, "b": 6, "c": 150, "d": 405, "max_de_mas": 3, "resta_max": 1},
+}
+
+
+def tablas(j):
+    """Tablas y casos de itinerancia de un perfil."""
+    LC, M = j["lectivas"], j["max_de_mas"]
+    rm = j["resta_max"]
+    casos = [{"lectivas": l, "de_mas": e, "criterio": CRITERIOS[c], "adscripcion": a, "resta": min(r, rm),
+              "esperado": itinerancia(l, c, a, min(r, rm), e, j)} for l, c, a, r, e in CASOS]
+    return {
+        "tabla_por_lectivas": [fila(L, rm, 0, j) for L in range(LC + M, 1, -1)],
+        "tabla_19_20_otras_restas": [fila(L, r, 0, j) for r in range(rm) for L in range(LC + M, LC, -1)],
+        "tabla_lectivas_de_mas": [fila(L, r, e, j) for L in (4, 6, 10, 14, 17) if L <= LC
+                                  for e in range(1, M + 1) for r in range(rm, -1, -1)],
+        "casos_itinerancia": casos,
+    }
+
+
 if __name__ == "__main__":
-    tabla = [fila(L, RESTA_POR_LECTIVA_EXTRA) for L in range(20, 1, -1)]
-    tabla_resta = [fila(L, r) for r in (0, 1) for L in (20, 19)]
-    tabla_de_mas = [fila(L, r, e) for L in (4, 6, 10, 14, 17) for e in (1, 2) for r in (2, 1, 0)]
-    casos = [{"lectivas": l, "de_mas": e, "criterio": CRITERIOS[c], "adscripcion": a, "resta": r,
-              "esperado": itinerancia(l, c, a, r, e)} for l, c, a, r, e in CASOS]
+    viejo = tablas(J0)
     salida = os.path.join(os.path.dirname(os.path.abspath(__file__)), "casos.json")
     with open(salida, "w", encoding="utf-8") as f:
-        json.dump({"_nota": "Generado por pruebas/referencia.py. Horas en h:mm; B en horas enteras.",
-                   "tabla_por_lectivas": tabla, "tabla_19_20_otras_restas": tabla_resta,
-                   "tabla_lectivas_de_mas": tabla_de_mas,
+        json.dump({"_nota": "Generado por pruebas/referencia.py. Horas en h:mm; B en horas enteras. "
+                            "Las claves de primer nivel son de la jornada de 37:30 (la del Excel); "
+                            "«perfiles» tiene las de cada perfil.",
+                   **viejo,
                    "patron_itinerante": {str(k): dict(zip(["reunion_departamento", "atencion_familias",
                                                            "guardia", "organizacion"], v))
                                          for k, v in PATRON_ITINERANTE.items()},
-                   "casos_itinerancia": casos}, f, ensure_ascii=False, indent=1)
-    print(f"{len(tabla)} filas, {len(tabla_resta)} con otras restas, {len(tabla_de_mas)} con lectivas de más "
-          f"y {len(casos)} casos → {salida}")
+                   "perfiles": {k: {"jornada": j, **tablas(j)} for k, j in {**PERFILES, **PRUEBA}.items()}},
+                  f, ensure_ascii=False, indent=1)
+    for k, j in {**PERFILES, **PRUEBA}.items():
+        t = tablas(j)
+        print(f"{k}: {len(t['tabla_por_lectivas'])} filas, {len(t['tabla_19_20_otras_restas'])} con otras restas, "
+              f"{len(t['tabla_lectivas_de_mas'])} con lectivas de más y {len(t['casos_itinerancia'])} casos")
+    print("→", salida)

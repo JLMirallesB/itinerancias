@@ -9,8 +9,8 @@ const casos = JSON.parse(readFileSync(new URL("./casos.json", import.meta.url), 
 const CRIT = ["Proporcional: al que más le falte", "Al centro con más lectivas",
   "Al centro con menos lectivas", "Al centro de adscripción"];
 
-const filaJS = (L, resta, extra = 0) => {
-  const f = k.fila(L, resta, extra);
+const filaJS = (L, resta, extra = 0, j = undefined) => {
+  const f = k.fila(L, resta, extra, j);
   return {
     ...(extra ? { de_mas: extra, B_sin_restar: f.faltaB } : {}),
     lectivas: L, resta, B: k.hm(f.b), C: k.hm(f.c), D: k.hm(f.d), total_AB: k.hm(f.totalAB),
@@ -19,6 +19,7 @@ const filaJS = (L, resta, extra = 0) => {
       guardia: f.actividades.guardia, tutoria: f.actividades.tutoria,
       reunion_departamento: f.actividades.reunion, organizacion: f.actividades.organizacion,
     },
+    ...(f.cDeD ? { D_bloques: k.hm(f.dBloques), C_de_D: f.cDeD } : {}),
   };
 };
 
@@ -42,17 +43,17 @@ test("patrón de actividades del itinerante", () => {
   }
 });
 
-for (const caso of casos.casos_itinerancia) {
-  const nombre = `itinerancia ${caso.lectivas.join("+")} (de más ${caso.de_mas.join("+")}) · ${caso.criterio} · adscr. ${caso.adscripcion} · resta ${caso.resta}`;
+function probarItinerancia(caso, j, pref = "") {
+  const nombre = `${pref}itinerancia ${caso.lectivas.join("+")} (de más ${caso.de_mas.join("+")}) · ${caso.criterio} · adscr. ${caso.adscripcion} · resta ${caso.resta}`;
   test(nombre, () => {
-    const r = k.itinerancia(caso.lectivas, CRIT.indexOf(caso.criterio), caso.adscripcion, caso.resta, caso.de_mas);
+    const r = k.itinerancia(caso.lectivas, CRIT.indexOf(caso.criterio), caso.adscripcion, caso.resta, caso.de_mas, j);
     const e = caso.esperado;
     if (e === null) return assert.equal(r, null);
     assert.equal(r.Lc, e.lectivas_contratadas);
     assert.equal(r.L, e.lectivas_totales);
     assert.equal(r.horasB, e.B_total);
     assert.equal(r.faltaB, e.B_sin_restar);
-    const t = k.totalesDocente(caso.lectivas, caso.resta, caso.de_mas);
+    const t = k.totalesDocente(caso.lectivas, caso.resta, caso.de_mas, j);
     assert.equal(t.horasB + 0, e.B_total);
     assert.equal(k.hm(t.jornada), e.jornada_total);
     assert.equal(k.hm(r.c), e.C_total);
@@ -67,6 +68,45 @@ for (const caso of casos.casos_itinerancia) {
     assert.deepEqual(obtenido, e.centros);
   });
 }
+for (const caso of casos.casos_itinerancia) probarItinerancia(caso);
+
+// Perfiles de jornada: los de serie (2026, 2027) y otros inventados para probar la parte general.
+const jsJ = (id, x) => k.PERFILES[id] || k.sanearJornada({ lectivas: x.lectivas, b: x.b, c: x.c, d: x.d, maxDeMas: x.max_de_mas, restaMax: x.resta_max });
+for (const [id, p] of Object.entries(casos.perfiles)) {
+  const j = jsJ(id, p.jornada);
+  test(`perfil ${id}: es válido y coincide con la referencia`, () => {
+    assert.ok(j);
+    assert.deepEqual({ lectivas: j.lectivas, b: j.b, c: j.c, d: j.d, max_de_mas: j.maxDeMas, resta_max: j.restaMax }, p.jornada);
+  });
+  test(`perfil ${id}: tablas`, () => {
+    for (const fila of p.tabla_por_lectivas) assert.deepEqual(filaJS(fila.lectivas, fila.resta, 0, j), fila);
+    for (const fila of p.tabla_19_20_otras_restas) assert.deepEqual(filaJS(fila.lectivas, fila.resta, 0, j), fila);
+    for (const fila of p.tabla_lectivas_de_mas) assert.deepEqual(filaJS(fila.lectivas, fila.resta, fila.de_mas, j), fila);
+  });
+  for (const caso of p.casos_itinerancia) probarItinerancia(caso, j, `[${id}] `);
+}
+
+test("con 35 h el total es la parte exacta redondeada al minuto y D se lleva la diferencia", () => {
+  const j = k.PERFILES[2027];
+  for (let L = 2; L <= 18; L++) {
+    const f = k.fila(L, 2, 0, j);
+    assert.equal(f.total, k.red((2100 * L) / 18));
+    assert.equal(f.c, 10 * L);
+    assert.equal(f.totalABBloques + f.cAjustado + f.dBloques, f.total);
+  }
+  assert.equal(k.hm(k.fila(14, 2, 0, j).d), "5:26");
+  assert.equal(k.hm(k.fila(20, 2, 0, j).total), "35:00");
+  assert.equal(k.hm(k.fila(20, 2, 0, j).d), "9:00");
+});
+
+test("perfiles personalizados fuera de rango se rechazan", () => {
+  const ok = { lectivas: 18, b: 7, c: 180, d: 420, maxDeMas: 2, restaMax: 2 };
+  assert.ok(k.sanearJornada(ok));
+  assert.equal(k.sanearJornada({ ...ok, b: 8 }), null);
+  assert.equal(k.sanearJornada({ ...ok, c: 1.5 }), null);
+  assert.equal(k.sanearJornada({ ...ok, restaMax: 3 }), null);
+  assert.equal(k.sanearJornada("2030"), null);
+});
 
 test("leerHM", () => {
   assert.equal(k.leerHM("5:27"), 327);
